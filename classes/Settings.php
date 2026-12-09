@@ -350,6 +350,7 @@ class Settings {
 				'health-report-frequency',
 				'health-report-recipients',
 				'health-report-custom-recipients',
+				'health-report-failures-only',
 			);
 		}
 
@@ -449,7 +450,7 @@ class Settings {
 			$args['tr_class']      .= ' wposes-defined-setting';
 			$args['setting_msg']   = '<span class="wposes-defined-in-config">' . __(
 					'defined in wp-config.php',
-					'wp-offload-ses'
+					'wp-ses'
 				) . '</span>';
 		}
 

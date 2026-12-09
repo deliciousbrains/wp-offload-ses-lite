@@ -10,7 +10,8 @@ $table = new Activity_List_Table();
 
 <div id="tab-activity" data-prefix="wposes" class="wposes-tab wposes-content">
 	<span class="helper-message bottom wposes-upgrade-helper">
-		<?php echo wp_kses( sprintf( __( '<a href="%s">Upgrade</a> to WP Offload SES to search, view, cancel, and resend emails.', 'wp-offload-ses' ), $this->dbrains_url( '/wp-offload-ses/' ) ), array( 'a' => array( 'href' => array() ) ) ); ?>
+		<?php /* translators: %s: upgrade URL. */ ?>
+		<?php echo wp_kses( sprintf( __( '<a href="%s">Upgrade</a> to WP Offload SES to search, view, cancel, and resend emails.', 'wp-ses' ), $this->dbrains_url( '/wp-offload-ses/' ) ), array( 'a' => array( 'href' => array() ) ) ); ?>
 	</span>
 	<div id="wposes-views-wrap"><?php $table->render_views(); ?></div>
 	<?php

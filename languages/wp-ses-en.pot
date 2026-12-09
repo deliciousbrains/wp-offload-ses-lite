@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Offload SES Lite 1.8.3\n"
+"Project-Id-Version: WP Offload SES Lite 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-ses\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T11:13:43+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:09:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-offload-ses\n"
 
 #. Plugin Name of the plugin
 #: wp-ses.php:3
-#: classes/Health-Report.php:462
+#: classes/Health-Report.php:546
 msgid "WP Offload SES Lite"
 msgstr ""
 
@@ -60,64 +60,85 @@ msgid "No emails found. Check back later!"
 msgstr ""
 
 #: classes/Activity-List-Table.php:363
-#: classes/WP-Offload-SES.php:864
+#: classes/WP-Offload-SES.php:862
 msgid "Send"
 msgstr ""
 
 #: classes/Activity-List-Table.php:364
-#: classes/WP-Offload-SES.php:852
-#: view/modals/delete-email.php:16
-#: view/modals/verify-sender.php:77
+#: classes/WP-Offload-SES.php:850
+#: view/modals/delete-email.php:17
+#: view/modals/verify-sender.php:81
 msgid "Cancel"
 msgstr ""
 
 #: classes/Activity-List-Table.php:365
-#: classes/WP-Offload-SES.php:871
+#: classes/WP-Offload-SES.php:869
 msgid "Delete Permanently"
 msgstr ""
 
-#: classes/Activity-List-Table.php:396
+#. translators: %s: the total number of emails.
+#: classes/Activity-List-Table.php:397
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: classes/Activity-List-Table.php:403
+#. translators: %s: the number of sent emails.
+#: classes/Activity-List-Table.php:405
 #, php-format
 msgid "Sent %s"
 msgstr ""
 
-#: classes/Activity-List-Table.php:407
+#. translators: %s: the number of failed emails.
+#: classes/Activity-List-Table.php:410
 #, php-format
 msgid "Failed %s"
 msgstr ""
 
-#: classes/Activity-List-Table.php:411
+#. translators: %s: the number of queued emails.
+#: classes/Activity-List-Table.php:415
 #, php-format
 msgid "Queued %s"
 msgstr ""
 
-#: classes/Activity-List-Table.php:415
+#. translators: %s: the number of cancelled emails.
+#: classes/Activity-List-Table.php:420
 #, php-format
 msgid "Cancelled %s"
 msgstr ""
 
-#: classes/Activity-List-Table.php:607
+#: classes/Activity-List-Table.php:612
 msgid "All Subjects"
 msgstr ""
 
-#: classes/Activity-List-Table.php:608
+#: classes/Activity-List-Table.php:613
 msgid "All Recipients"
 msgstr ""
 
-#: classes/Activity-List-Table.php:609
+#: classes/Activity-List-Table.php:614
 msgid "Filter"
 msgstr ""
 
-#: classes/Activity-List-Table.php:629
+#: classes/Activity-List-Table.php:634
 msgid "All dates"
 msgstr ""
 
-#: classes/Amazon-Web-Services.php:184
+#. translators: 1: month name, 2: four-digit year.
+#: classes/Activity-List-Table.php:649
+#, php-format
+msgid "%1$s %2$d"
+msgstr ""
+
+#. translators: %s: the number of items.
+#: classes/Activity-List-Table.php:702
+#: classes/Verified-Senders-List-Table.php:324
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: URL of the plugin settings.
+#: classes/Amazon-Web-Services.php:185
 #, php-format
 msgid "You must first <a href=\"%s\">set your AWS access keys</a> to use this plugin."
 msgstr ""
@@ -127,35 +148,45 @@ msgstr ""
 msgid "Failed to retrieve the job while executing the command pool."
 msgstr ""
 
-#: classes/Compatibility-Check.php:389
+#: classes/Compatibility-Check.php:174
+msgid "deactivate"
+msgstr ""
+
+#. translators: 1: link to deactivate the plugin, 2: plugin name.
+#: classes/Compatibility-Check.php:176
+#, php-format
+msgid "You can %1$s the %2$s plugin to get rid of this notice."
+msgstr ""
+
+#: classes/Compatibility-Check.php:390
 msgid "a PHP version less than 8.1"
 msgstr ""
 
-#: classes/Compatibility-Check.php:393
+#: classes/Compatibility-Check.php:394
 msgid "no SimpleXML PHP module"
 msgstr ""
 
-#: classes/Compatibility-Check.php:397
+#: classes/Compatibility-Check.php:398
 msgid "no XMLWriter PHP module"
 msgstr ""
 
-#: classes/Compatibility-Check.php:401
+#: classes/Compatibility-Check.php:402
 msgid "no PHP cURL library activated"
 msgstr ""
 
-#: classes/Compatibility-Check.php:407
+#: classes/Compatibility-Check.php:408
 msgid "a cURL version less than 7.16.2"
 msgstr ""
 
-#: classes/Compatibility-Check.php:422
+#: classes/Compatibility-Check.php:423
 msgid "cURL compiled without"
 msgstr ""
 
-#: classes/Compatibility-Check.php:427
+#: classes/Compatibility-Check.php:428
 msgid "the function curl_multi_exec disabled"
 msgstr ""
 
-#: classes/Compatibility-Check.php:445
+#: classes/Compatibility-Check.php:446
 msgid "The official Amazon&nbsp;Web&nbsp;Services SDK requires PHP 8.1+ with SimpleXML and XMLWriter modules, and cURL 7.16.2+ compiled with OpenSSL and zlib. Your server currently has"
 msgstr ""
 
@@ -206,114 +237,146 @@ msgstr ""
 msgid "Please select an option."
 msgstr ""
 
-#: classes/Email-Log.php:391
+#. translators: %s: the email status option that was supplied.
+#: classes/Email-Log.php:392
 #, php-format
 msgid "Invalid option \"%s\" supplied."
 msgstr ""
 
 #. translators: %s: the Content-ID of the inline image.
-#: classes/Email.php:509
+#: classes/Email.php:539
 #, php-format
 msgid "The inline image \"%s\" could not be embedded."
 msgstr ""
 
-#: classes/Email.php:646
+#: classes/Email.php:676
 msgid "The email could not be built."
 msgstr ""
 
-#: classes/Email.php:791
+#: classes/Email.php:699
+msgid "[password reset link hidden]"
+msgstr ""
+
+#. translators: %s: the email status.
+#: classes/Email.php:891
 #, php-format
 msgid "Status: %s"
 msgstr ""
 
-#: classes/Email.php:796
+#. translators: 1: date the email was sent, 2: time the email was sent.
+#: classes/Email.php:897
 #, php-format
 msgid "Sent: %1$s at %2$s"
 msgstr ""
 
-#: classes/Email.php:804
+#. translators: 1: number of opens, 2: date of the last open, 3: time of the last open.
+#: classes/Email.php:906
 #, php-format
 msgid "Opens: %1$d (Last Opened %2$s at %3$s)"
 msgstr ""
 
-#: classes/Email.php:817
+#. translators: 1: number of clicks, 2: date of the last click, 3: time of the last click.
+#: classes/Email.php:920
 #, php-format
 msgid "Clicks: %1$d (Last Clicked %2$s at %3$s)"
 msgstr ""
 
-#: classes/Email.php:827
+#: classes/Email.php:930
 msgid "Attachment: "
 msgid_plural "Attachments: "
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Email.php:832
+#. translators: 1: sender name, 2: sender email address.
+#: classes/Email.php:936
 #, php-format
 msgid "From: %1$s <%2$s>"
 msgstr ""
 
-#: classes/Email.php:833
+#. translators: %s: the recipient email addresses.
+#: classes/Email.php:938
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: classes/Health-Report.php:330
+#. translators: 1: URL of the network settings, 2: URL of the doc on debugging failed emails.
+#: classes/Health-Report.php:354
+#, php-format
+msgid "<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report for the network could not be sent. <a href=\"%1$s\">Check your network settings</a> or <a href=\"%2$s\">check out our doc for debugging failed emails</a>."
+msgstr ""
+
+#. translators: 1: URL of the site's settings, 2: URL of the doc on debugging failed emails.
+#: classes/Health-Report.php:360
+#, php-format
+msgid "<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report for this site could not be sent. <a href=\"%1$s\">Check your settings</a> or <a href=\"%2$s\">check out our doc for debugging failed emails</a>."
+msgstr ""
+
+#. translators: 1: URL of the plugin settings, 2: URL of the doc on debugging failed emails.
+#: classes/Health-Report.php:366
+#, php-format
+msgid "<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report could not be sent. <a href=\"%1$s\">Check your settings</a> or <a href=\"%2$s\">check out our doc for debugging failed emails</a>."
+msgstr ""
+
+#: classes/Health-Report.php:401
 msgid "Daily (upgrade required)"
 msgstr ""
 
-#: classes/Health-Report.php:331
+#: classes/Health-Report.php:402
 msgid "Weekly"
 msgstr ""
 
-#: classes/Health-Report.php:332
+#: classes/Health-Report.php:403
 msgid "Monthly"
 msgstr ""
 
-#: classes/Health-Report.php:343
+#: classes/Health-Report.php:414
 #: view/tabs/settings/network-settings.php:128
 msgid "Site Admins"
 msgstr ""
 
-#: classes/Health-Report.php:344
+#: classes/Health-Report.php:415
 msgid "Custom (upgrade required)"
 msgstr ""
 
-#: classes/Health-Report.php:356
+#: classes/Health-Report.php:427
 msgid "day"
 msgstr ""
 
-#: classes/Health-Report.php:357
+#: classes/Health-Report.php:428
 msgid "week"
 msgstr ""
 
-#: classes/Health-Report.php:358
+#: classes/Health-Report.php:429
 msgid "month"
 msgstr ""
 
-#: classes/Health-Report.php:365
+#: classes/Health-Report.php:436
 msgid "reporting period"
 msgstr ""
 
-#: classes/Health-Report.php:496
+#: classes/Health-Report.php:580
 msgid "View Full Report"
 msgstr ""
 
-#: classes/Health-Report.php:518
+#. translators: 1: report date range, 2: site domain.
+#: classes/Health-Report.php:603
 #, php-format
 msgid "[WP Offload SES] %1$s email sending health for %2$s"
 msgstr ""
 
-#: classes/Health-Report.php:525
+#. translators: 1: report date range, 2: site domain, 3: number of failed emails.
+#: classes/Health-Report.php:611
 #, php-format
 msgid "[WP Offload SES] %1$s email sending health for %2$s - Failures: %3$d"
 msgstr ""
 
-#: classes/Health-Report.php:550
+#. translators: 1: start date, 2: end date.
+#: classes/Health-Report.php:637
 #, php-format
 msgid "%1$s through %2$s"
 msgstr ""
 
-#: classes/Health-Report.php:629
+#: classes/Health-Report.php:716
 #: view/sidebar.php:16
 msgid "Upgrade"
 msgstr ""
@@ -356,34 +419,37 @@ msgstr ""
 msgid "<strong>WP Offload SES</strong> &mdash; WP Cron does not appear to be working correctly."
 msgstr ""
 
-#: classes/Queue/Queue-Status.php:216
-#: classes/Queue/Queue-Status.php:286
+#. translators: %d: the number of emails in the queue.
+#: classes/Queue/Queue-Status.php:217
+#: classes/Queue/Queue-Status.php:290
 #, php-format
 msgid "There is currently %d email in the queue that may not be sent until this is resolved."
 msgid_plural "There are currently %d emails in the queue that may not be sent until this is resolved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/Queue/Queue-Status.php:228
-#: classes/Queue/Queue-Status.php:298
+#. translators: %s: URL of the cron setup doc.
+#: classes/Queue/Queue-Status.php:230
+#: classes/Queue/Queue-Status.php:303
 #, php-format
 msgid "Please see our <a href=\"%s\">cron setup doc</a> for more details."
 msgstr ""
 
-#: classes/Queue/Queue-Status.php:273
+#: classes/Queue/Queue-Status.php:275
 msgid "WP Offload SES - Cron not running"
 msgstr ""
 
-#: classes/Queue/Queue-Status.php:274
+#: classes/Queue/Queue-Status.php:276
 msgid "Hi,"
 msgstr ""
 
-#: classes/Queue/Queue-Status.php:277
+#. translators: %s: site URL.
+#: classes/Queue/Queue-Status.php:280
 #, php-format
 msgid "You're receiving this email because WP Cron doesn't appear to be running on %s."
 msgstr ""
 
-#: classes/Queue/Queue-Status.php:316
+#: classes/Queue/Queue-Status.php:321
 msgid "There was an error trying to send the cron alert."
 msgstr ""
 
@@ -495,6 +561,14 @@ msgstr ""
 msgid "South America (São Paulo)"
 msgstr ""
 
+#: classes/SES-API.php:121
+msgid "There was an error attempting to retrieve your SES account details."
+msgstr ""
+
+#: classes/SES-API.php:157
+msgid "There was an error attempting to retrieve your SES sending limits."
+msgstr ""
+
 #: classes/SES-API.php:192
 msgid "There was an error attempting to receive your SES identities."
 msgstr ""
@@ -503,22 +577,27 @@ msgstr ""
 msgid "There was an error deleting the provided identity."
 msgstr ""
 
-#: classes/SES-API.php:260
+#. translators: %s: the SES identity, an email address or domain.
+#: classes/SES-API.php:261
 #, php-format
 msgid "There was an error retrieving the details of your \"%s\" SES identity."
 msgstr ""
 
-#: classes/SES-API.php:286
+#: classes/SES-API.php:287
 msgid "There was an error attempting to validate the domain."
 msgstr ""
 
-#: classes/SES-API.php:309
+#: classes/SES-API.php:310
 msgid "There was an error attempting to validate the email address."
 msgstr ""
 
-#: classes/Settings.php:450
-#: view/access-keys.php:76
-#: view/access-keys.php:93
+#: classes/SES-API.php:348
+msgid "There was an error attempting to send your email."
+msgstr ""
+
+#: classes/Settings.php:451
+#: view/access-keys.php:78
+#: view/access-keys.php:95
 msgid "defined in wp-config.php"
 msgstr ""
 
@@ -571,168 +650,174 @@ msgstr ""
 msgid "WP Offload SES Lite and WP Offload SES cannot both be active. We've automatically deactivated WP Offload SES."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:445
+#: classes/WP-Offload-SES.php:444
 msgid "Getting diagnostic info..."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:446
+#: classes/WP-Offload-SES.php:445
 msgid "Error getting diagnostic info: "
 msgstr ""
 
-#: classes/WP-Offload-SES.php:449
+#: classes/WP-Offload-SES.php:446
+#: classes/WP-Offload-SES.php:1317
+msgid "Settings saved."
+msgstr ""
+
+#: classes/WP-Offload-SES.php:447
 msgid "Please enter a valid domain name (without http:// or https://"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:453
+#: classes/WP-Offload-SES.php:451
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:454
-#: classes/WP-Offload-SES.php:1000
-#: view/access-keys.php:88
+#: classes/WP-Offload-SES.php:452
+#: classes/WP-Offload-SES.php:998
+#: view/access-keys.php:90
 msgctxt "placeholder for hidden access key, 39 char max"
 msgid "-- not shown --"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:459
+#: classes/WP-Offload-SES.php:457
 msgid "Please enter a valid email address that has been verified with Amazon SES."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:586
+#: classes/WP-Offload-SES.php:584
 msgid "Settings"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:627
+#: classes/WP-Offload-SES.php:625
 msgctxt "Show the reports tab"
 msgid "Reports"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:628
+#: classes/WP-Offload-SES.php:626
 msgctxt "Show the activity tab"
 msgid "Activity"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:629
+#: classes/WP-Offload-SES.php:627
 msgctxt "Show the settings tab"
 msgid "Settings"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:631
+#: classes/WP-Offload-SES.php:629
 msgctxt "Show the setup wizard"
 msgid "Setup"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:635
+#: classes/WP-Offload-SES.php:633
 msgctxt "Show the support tab"
 msgid "Support"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:663
+#: classes/WP-Offload-SES.php:661
 msgctxt "Show the network settings tab"
 msgid "Network Settings"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:667
+#: classes/WP-Offload-SES.php:665
 msgctxt "Show the general settings tab"
 msgid "General"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:670
+#: classes/WP-Offload-SES.php:668
 msgctxt "Show the verified senders tab"
 msgid "Verified Senders"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:674
+#: classes/WP-Offload-SES.php:672
 msgctxt "Show the send test email tab"
 msgid "Send Test Email"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:677
+#: classes/WP-Offload-SES.php:675
 msgctxt "Show the AWS access keys tab"
 msgid "AWS Access Keys"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:706
+#: classes/WP-Offload-SES.php:704
 msgid "Offload SES Lite"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:709
+#: classes/WP-Offload-SES.php:707
 msgid "Offload SES"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:771
+#: classes/WP-Offload-SES.php:769
 msgid "Sent"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:774
+#: classes/WP-Offload-SES.php:772
 msgid "Queued"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:777
+#: classes/WP-Offload-SES.php:775
 msgid "Failed"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:780
+#: classes/WP-Offload-SES.php:778
 msgid "Cancelled"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:810
+#: classes/WP-Offload-SES.php:808
 msgid "-- Please Select --"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:811
+#: classes/WP-Offload-SES.php:809
 msgid "All (fast)"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:815
+#: classes/WP-Offload-SES.php:813
 msgid "All"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:822
+#: classes/WP-Offload-SES.php:820
 msgid "Not Queued"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:839
+#: classes/WP-Offload-SES.php:837
 msgid "View Email"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:846
+#: classes/WP-Offload-SES.php:844
 msgid "Resend"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:858
+#: classes/WP-Offload-SES.php:856
 msgid "Retry"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:973
+#: classes/WP-Offload-SES.php:971
 msgid "Access keys updated successfully."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:979
+#: classes/WP-Offload-SES.php:977
 msgid "All access key constants must be removed before keys can be set in the database."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:993
+#: classes/WP-Offload-SES.php:991
 msgid "The Access Key ID must be set."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1011
+#: classes/WP-Offload-SES.php:1009
 msgid "The Secret Access Key must be at least 40 characters long."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1025
+#: classes/WP-Offload-SES.php:1023
 msgid "The provided access keys are invalid."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1045
+#: classes/WP-Offload-SES.php:1043
 msgid "Access keys removed from the database successfully."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1167
+#: classes/WP-Offload-SES.php:1165
 msgid "WP Offload SES Test Email"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1169
+#. translators: %s: display name of the current user.
+#: classes/WP-Offload-SES.php:1168
 #, php-format
 msgid ""
 "Hi %s,\n"
@@ -740,22 +825,23 @@ msgid ""
 "Are you seeing this email? You are? Well awesome - that means you're all set to start sending emails from your site via Amazon SES 🎉"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1197
+#: classes/WP-Offload-SES.php:1196
 msgid "An email status must be supplied."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1220
+#: classes/WP-Offload-SES.php:1219
 msgid "Cheatin&#8217; eh?"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1224
+#: classes/WP-Offload-SES.php:1223
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1251
+#: classes/WP-Offload-SES.php:1250
 msgid "We've noticed that emails are being sent from the following unverified email addresses:"
 msgstr ""
 
+#. translators: %s: link to the verified senders settings.
 #: classes/WP-Offload-SES.php:1264
 #, php-format
 msgid "Please <a href=\"%s\">verify these email addresses</a> with Amazon, or use an email address that has already been verified."
@@ -774,16 +860,17 @@ msgstr ""
 msgid "More&nbsp;info&nbsp;&raquo;"
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1502
+#. translators: 1: URL of the failed emails in the Activity tab, 2: URL of the doc on debugging failed emails.
+#: classes/WP-Offload-SES.php:1510
 #, php-format
 msgid "<strong>WP Offload SES &mdash; </strong> One or more emails have failed to send. <a href=\"%1$s\">View failures in the Activity tab</a> or <a href=\"%2$s\">check out our doc for debugging failed emails</a>."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1579
+#: classes/WP-Offload-SES.php:1605
 msgid "wp_mail() was called with no valid recipient. The email was not logged, queued or sent."
 msgstr ""
 
-#: classes/WP-Offload-SES.php:1598
+#: classes/WP-Offload-SES.php:1623
 msgid "You must provide at least one recipient email address."
 msgstr ""
 
@@ -799,41 +886,43 @@ msgstr ""
 msgid "Please check your wp-config.php file as it looks like one of your defines is missing or incorrect."
 msgstr ""
 
-#: view/access-keys.php:36
+#. translators: %s: URL of the doc on storing access keys in the database.
+#: view/access-keys.php:37
 #, php-format
 msgid "You&#8217;ve already defined your AWS access keys in your wp-config.php. If you&#8217;d prefer to manage them here and store them in the database (<a href=\"%s\">not recommended</a>), simply remove the lines from your wp-config."
 msgstr ""
 
-#: view/access-keys.php:42
+#: view/access-keys.php:43
 msgid "We recommend defining your Access Keys in wp-config.php so long as you don&#8217;t commit it to source control (you shouldn&#8217;t be). Simply copy the following snippet and replace the stars with the keys."
 msgstr ""
 
-#: view/access-keys.php:52
+#. translators: %s: URL of the doc on storing access keys in the database.
+#: view/access-keys.php:54
 #, php-format
 msgid "You&#8217;re storing your Access Keys in the database (<a href=\"%s\">not recommended</a>).</a>"
 msgstr ""
 
-#: view/access-keys.php:56
+#: view/access-keys.php:58
 msgid "If you&#8217;d rather store your Access Keys in the database, <a href=\"#\" data-wposes-toggle-access-keys-form>click here to reveal a form.</a>"
 msgstr ""
 
-#: view/access-keys.php:66
+#: view/access-keys.php:68
 msgid "Access Key ID"
 msgstr ""
 
-#: view/access-keys.php:83
+#: view/access-keys.php:85
 msgid "Secret Access Key"
 msgstr ""
 
-#: view/access-keys.php:103
+#: view/access-keys.php:105
 msgid "This will store your AWS access keys in the database (not recommended)."
 msgstr ""
 
-#: view/access-keys.php:112
+#: view/access-keys.php:114
 msgid "Save Access Keys"
 msgstr ""
 
-#: view/access-keys.php:114
+#: view/access-keys.php:116
 msgid "Remove Keys"
 msgstr ""
 
@@ -850,7 +939,8 @@ msgstr ""
 msgid "Email Failures"
 msgstr ""
 
-#: view/health-report/email-failures.php:26
+#. translators: 1: number of failures shown, 2: total number of failures, 3: reporting period, e.g. week.
+#: view/health-report/email-failures.php:27
 #, php-format
 msgid "Showing %1$s of %2$s emails that failed to send in the past %3$s"
 msgstr ""
@@ -860,7 +950,8 @@ msgstr ""
 msgid "Emails Sent"
 msgstr ""
 
-#: view/health-report/emails-sent.php:19
+#. translators: 1: number of subject lines shown, 2: total number of subject lines, 3: reporting period, e.g. week.
+#: view/health-report/emails-sent.php:20
 #, php-format
 msgid "Showing %1$s of %2$s different subject lines sent in the past %3$s"
 msgstr ""
@@ -873,7 +964,8 @@ msgstr ""
 msgid "(no recipients)"
 msgstr ""
 
-#: view/health-report/footer.php:11
+#. translators: %s: plugin name.
+#: view/health-report/footer.php:12
 #, php-format
 msgid "You received this email because the Email Sending Health Report is enabled in your %s settings. Simply turn it off to stop these emails."
 msgstr ""
@@ -886,7 +978,8 @@ msgstr ""
 msgid "No Emails Sent"
 msgstr ""
 
-#: view/health-report/no-emails-sent.php:14
+#. translators: %s: reporting period, e.g. week.
+#: view/health-report/no-emails-sent.php:15
 #, php-format
 msgid "Your site hasn't sent any emails this past %s.<br />If this is unusual you should probably check if your site is broken."
 msgstr ""
@@ -895,7 +988,8 @@ msgstr ""
 msgid "Look Ma, no failures, woohoo! 🎉"
 msgstr ""
 
-#: view/health-report/no-failures.php:14
+#. translators: %s: reporting period, e.g. week.
+#: view/health-report/no-failures.php:15
 #, php-format
 msgid "No news is good news when it comes to email sending failures.<br />Your site doesn't have any outstanding failures from this past %s."
 msgstr ""
@@ -969,21 +1063,22 @@ msgid "Get WP Offload SES Now"
 msgstr ""
 
 #: view/modals/delete-email.php:9
-#: view/modals/delete-email.php:19
+#: view/modals/delete-email.php:20
 msgid "Delete Email"
 msgstr ""
 
 #: view/modals/delete-email.php:10
-#: view/modals/delete-email.php:20
+#: view/modals/delete-email.php:21
 msgid "Delete Emails"
 msgstr ""
 
-#: view/modals/delete-email.php:12
+#. translators: %s: the email subject.
+#: view/modals/delete-email.php:13
 #, php-format
 msgid "Are you sure you want to delete the email %s?"
 msgstr ""
 
-#: view/modals/delete-email.php:13
+#: view/modals/delete-email.php:14
 msgid "Are you sure you want to delete the selected emails?"
 msgstr ""
 
@@ -995,18 +1090,20 @@ msgstr ""
 msgid "Upgrade for Custom Recipients"
 msgstr ""
 
-#: view/modals/health-report-prompt.php:25
+#. translators: %s: upgrade URL.
+#: view/modals/health-report-prompt.php:26
 #, php-format
 msgid "WP Offload SES Lite includes weekly and monthly email sending health reports. <a href=\"%s\">Upgrade</a> to WP Offload SES for daily health reports."
 msgstr ""
 
-#: view/modals/health-report-prompt.php:37
+#. translators: %s: upgrade URL.
+#: view/modals/health-report-prompt.php:39
 #, php-format
 msgid "WP Offload SES Lite includes the ability to send email sending health reports to site admins. <a href=\"%s\">Upgrade</a> to WP Offload SES to send health reports to a list of custom recipients."
 msgstr ""
 
-#: view/modals/health-report-prompt.php:45
-#: view/modals/tracking-prompt.php:22
+#: view/modals/health-report-prompt.php:47
+#: view/modals/tracking-prompt.php:23
 msgid "OK"
 msgstr ""
 
@@ -1014,7 +1111,8 @@ msgstr ""
 msgid "Upgrade to View Reports"
 msgstr ""
 
-#: view/modals/tracking-prompt.php:14
+#. translators: %s: upgrade URL.
+#: view/modals/tracking-prompt.php:15
 #, php-format
 msgid "Enabling tracking in the Lite version of this plugin will save statistics to the database, but you must <a href=\"%s\" target=\"_blank\">upgrade</a> to view those statistics in the Reports tab."
 msgstr ""
@@ -1024,7 +1122,7 @@ msgid "Add Verified Sender"
 msgstr ""
 
 #: view/modals/verify-sender.php:12
-#: view/modals/verify-sender.php:81
+#: view/modals/verify-sender.php:85
 msgid "Delete Sender"
 msgstr ""
 
@@ -1059,50 +1157,54 @@ msgstr ""
 msgid "Enter the email address that you want to verify with Amazon SES."
 msgstr ""
 
-#: view/modals/verify-sender.php:37
+#. translators: %s: the sender email address.
+#: view/modals/verify-sender.php:38
 #, php-format
 msgid "A confirmation email has been sent to %s."
 msgstr ""
 
-#: view/modals/verify-sender.php:38
-#: view/setup/complete-verification.php:48
+#: view/modals/verify-sender.php:39
+#: view/setup/complete-verification.php:51
 msgid "Click the link in the email to add this email address as a verified sender."
 msgstr ""
 
-#: view/modals/verify-sender.php:42
+#. translators: %s: the sender domain.
+#: view/modals/verify-sender.php:44
 #, php-format
 msgid "A verification request has been sent for %s."
 msgstr ""
 
-#: view/modals/verify-sender.php:43
+#: view/modals/verify-sender.php:45
 msgid "Please update your DNS to add the following CNAME records:"
 msgstr ""
 
-#: view/modals/verify-sender.php:48
+#: view/modals/verify-sender.php:50
 msgid "Name"
 msgstr ""
 
-#: view/modals/verify-sender.php:49
+#: view/modals/verify-sender.php:51
 #: view/tabs/settings/network-settings.php:37
 msgid "Value"
 msgstr ""
 
-#: view/modals/verify-sender.php:60
-#: view/setup/complete-verification.php:35
+#. translators: %s: URL of the AWS documentation.
+#: view/modals/verify-sender.php:63
+#: view/setup/complete-verification.php:37
 #, php-format
 msgid "For more information on updating the DNS, please see <a href=\"%s\" target=\"_blank\">Amazon SES Domain Verification CNAME Records</a>."
 msgstr ""
 
-#: view/modals/verify-sender.php:70
+#. translators: %s: the sender email address or domain.
+#: view/modals/verify-sender.php:74
 #, php-format
 msgid "Are you sure you want to remove %s from your verified senders? You will no longer be able to use this sender with SES."
 msgstr ""
 
-#: view/modals/verify-sender.php:79
+#: view/modals/verify-sender.php:83
 msgid "Verify Sender"
 msgstr ""
 
-#: view/modals/verify-sender.php:80
+#: view/modals/verify-sender.php:84
 msgid "Continue"
 msgstr ""
 
@@ -1115,7 +1217,7 @@ msgid "Show"
 msgstr ""
 
 #: view/settings/delete-logs.php:14
-#: view/tabs/settings/network-settings.php:175
+#: view/tabs/settings/network-settings.php:187
 msgid "Delete Logs"
 msgstr ""
 
@@ -1128,7 +1230,7 @@ msgid "Logs are automatically stored in this server's database to help you keep 
 msgstr ""
 
 #: view/settings/delete-logs.php:41
-#: view/tabs/settings/network-settings.php:186
+#: view/tabs/settings/network-settings.php:199
 msgid "Instantly Remove Successfully Sent Emails From The Log"
 msgstr ""
 
@@ -1137,7 +1239,7 @@ msgid "As soon as an email is successfully sent, delete it from the log. Opens a
 msgstr ""
 
 #: view/settings/delete-logs.php:62
-#: view/tabs/settings/network-settings.php:199
+#: view/tabs/settings/network-settings.php:212
 msgid "Remove Successfully Re-sent Failed Emails From The Log"
 msgstr ""
 
@@ -1167,22 +1269,35 @@ msgid "An emailed report summarizing recent email successes, failures, and stati
 msgstr ""
 
 #: view/settings/health-report.php:28
-msgid "Frequency"
+msgid "Failures Only"
 msgstr ""
 
 #: view/settings/health-report.php:33
+msgid "Only send the report if there are failures."
+msgstr ""
+
+#: view/settings/health-report.php:37
+msgid "We only send a report when there are failures. Don't treat a missing report as confirmation that emails are sending. Check your sending activity to be sure."
+msgstr ""
+
+#: view/settings/health-report.php:48
+msgid "Frequency"
+msgstr ""
+
+#: view/settings/health-report.php:53
 msgid "Daily reports will be sent the next day. Weekly reports will send out at the beginning of the week, and monthly reports will be sent on the first day of the month."
 msgstr ""
 
-#: view/settings/health-report.php:46
+#: view/settings/health-report.php:66
 msgid "Recipients"
 msgstr ""
 
-#: view/settings/health-report.php:69
+#: view/settings/health-report.php:89
 msgid "Comma separated list of email addresses."
 msgstr ""
 
-#: view/settings/health-report.php:73
+#. translators: %s: upgrade URL.
+#: view/settings/health-report.php:94
 #, php-format
 msgid "<a href=\"%s\">Upgrade</a> to define a custom list of report recipients."
 msgstr ""
@@ -1205,7 +1320,7 @@ msgstr ""
 
 #: view/settings/region.php:13
 #: view/setup/access-keys.php:12
-#: view/tabs/settings/network-settings.php:145
+#: view/tabs/settings/network-settings.php:157
 msgid "Region"
 msgstr ""
 
@@ -1214,7 +1329,7 @@ msgid "Select a region that you want to use with Amazon SES. For performance pur
 msgstr ""
 
 #: view/settings/reply-to.php:13
-#: view/tabs/settings/network-settings.php:163
+#: view/tabs/settings/network-settings.php:175
 msgid "Reply To"
 msgstr ""
 
@@ -1227,7 +1342,7 @@ msgid "Leaving this blank will let other plugins set the reply-to header on a pe
 msgstr ""
 
 #: view/settings/return-path.php:13
-#: view/tabs/settings/network-settings.php:169
+#: view/tabs/settings/network-settings.php:181
 msgid "Return Path"
 msgstr ""
 
@@ -1240,22 +1355,24 @@ msgid "Amazon requires that you have a process for handling email bounces and co
 msgstr ""
 
 #: view/settings/wp-notification-email.php:14
-#: view/tabs/settings/network-settings.php:151
+#: view/tabs/settings/network-settings.php:163
 msgid "WordPress Notification Email"
 msgstr ""
 
-#: view/settings/wp-notification-email.php:24
+#. translators: %s: the default WordPress notification email address.
+#: view/settings/wp-notification-email.php:25
 #, php-format
 msgid "This overrides the %s email address that WordPress uses as the From for notifications."
 msgstr ""
 
-#: view/settings/wp-notification-email.php:31
+#. translators: %s: the default WordPress notification email address.
+#: view/settings/wp-notification-email.php:33
 #, php-format
 msgid "By default, WordPress sends notifications from %s. If you don't have that email setup to send through Amazon SES, enter an email address here to be used instead."
 msgstr ""
 
 #: view/settings/wp-notification-name.php:13
-#: view/tabs/settings/network-settings.php:157
+#: view/tabs/settings/network-settings.php:169
 msgid "WordPress Notification Name"
 msgstr ""
 
@@ -1271,29 +1388,31 @@ msgstr ""
 msgid "Complete Verification"
 msgstr ""
 
-#: view/setup/complete-verification.php:15
+#. translators: 1: the domain, 2: the domain.
+#: view/setup/complete-verification.php:16
 #, php-format
 msgid "The domain %1$s has been added to your Amazon SES account and is pending verification. To complete verification, you will need to update the DNS for %2$s with the following CNAME records:"
 msgstr ""
 
-#: view/setup/complete-verification.php:25
+#: view/setup/complete-verification.php:26
 msgid "Log in to your DNS provider and navigate to the DNS records."
 msgstr ""
 
-#: view/setup/complete-verification.php:26
+#: view/setup/complete-verification.php:27
 msgid "Add new <strong>CNAME</strong> records with the below names and values."
 msgstr ""
 
-#: view/setup/complete-verification.php:43
+#: view/setup/complete-verification.php:45
 msgid "Once updated, it can take some time for the DNS to propagate and for Amazon to verify the domain. Feel free to finish configuring the plugin in the meantime."
 msgstr ""
 
-#: view/setup/complete-verification.php:47
+#. translators: %s: the sender email address.
+#: view/setup/complete-verification.php:50
 #, php-format
 msgid "A confirmation email has been sent from Amazon to %s."
 msgstr ""
 
-#: view/setup/complete-verification.php:55
+#: view/setup/complete-verification.php:58
 msgid "Next: Move out of Sandbox Mode"
 msgstr ""
 
@@ -1325,73 +1444,75 @@ msgstr ""
 msgid "Creating the user"
 msgstr ""
 
-#: view/setup/create-iam-user.php:20
+#. translators: 1: URL of the AWS console, 2: URL of the IAM Users page.
+#: view/setup/create-iam-user.php:21
 #, php-format
 msgid "<a href=\"%1$s\" target=\"_blank\">Log in to the AWS console</a> and navigate to <a href=\"%2$s\" target=\"_blank\">the IAM Users page</a>."
 msgstr ""
 
-#: view/setup/create-iam-user.php:27
+#: view/setup/create-iam-user.php:28
 msgid "Click the <strong>Create user</strong> button."
 msgstr ""
 
-#: view/setup/create-iam-user.php:28
+#: view/setup/create-iam-user.php:29
 msgid "Enter a name for the user in the <strong>User name</strong> field."
 msgstr ""
 
-#: view/setup/create-iam-user.php:29
+#: view/setup/create-iam-user.php:30
 msgid "Leave the checkbox for <strong>Provide user access to the AWS Management Console - optional</strong> unchecked (this user is for programmatic access only) and click <strong>Next</strong>."
 msgstr ""
 
-#: view/setup/create-iam-user.php:30
+#: view/setup/create-iam-user.php:31
 msgid "On the permissions page, select <strong>Attach policies directly</strong>."
 msgstr ""
 
-#: view/setup/create-iam-user.php:31
+#: view/setup/create-iam-user.php:32
 msgid "Type <strong>AmazonSESFullAccess</strong> in the search bar and check the box to add the permission."
 msgstr ""
 
-#: view/setup/create-iam-user.php:32
+#: view/setup/create-iam-user.php:33
 msgid "Click the <strong>Next</strong> button at the bottom of the page."
 msgstr ""
 
-#: view/setup/create-iam-user.php:33
+#: view/setup/create-iam-user.php:34
 msgid "In the final step, review your choices and click the <strong>Create user</strong> button at the bottom of the page."
 msgstr ""
 
-#: view/setup/create-iam-user.php:36
+#: view/setup/create-iam-user.php:37
 msgid "Creating Access Keys"
 msgstr ""
 
-#: view/setup/create-iam-user.php:41
+#. translators: %s: URL of the IAM Users page.
+#: view/setup/create-iam-user.php:43
 #, php-format
 msgid "Click on the newly created user name in the <a href=\"%1$s\" target=\"_blank\">IAM Users page</a> in the AWS Console to open the user details page"
 msgstr ""
 
-#: view/setup/create-iam-user.php:47
+#: view/setup/create-iam-user.php:49
 msgid "Go to the <strong>Security credentials</strong> tab and scroll down to the <strong>Access keys</strong> section."
 msgstr ""
 
-#: view/setup/create-iam-user.php:48
+#: view/setup/create-iam-user.php:50
 msgid "Click the <strong>Create access key</strong> button."
 msgstr ""
 
-#: view/setup/create-iam-user.php:49
+#: view/setup/create-iam-user.php:51
 msgid "Select the <strong>Application running outside AWS</strong> use case, check the confirmation checkbox that appears, and click <strong>Next</strong>."
 msgstr ""
 
-#: view/setup/create-iam-user.php:50
+#: view/setup/create-iam-user.php:52
 msgid "Optionally add a description tag for the access key (recommended but not required), then click <strong>Create access key</strong>."
 msgstr ""
 
-#: view/setup/create-iam-user.php:51
+#: view/setup/create-iam-user.php:53
 msgid "You will be shown the security credentials for the user."
 msgstr ""
 
-#: view/setup/create-iam-user.php:54
+#: view/setup/create-iam-user.php:56
 msgid "The security credentials for the user consist of an <strong>Access Key ID</strong> and a <strong>Secret Access Key</strong>. Amazon will not show these again so copy them somewhere safe, or download them as a .csv file. If you lose them, you can always create a new set of keys from the console but you cannot retrieve the secret key again later."
 msgstr ""
 
-#: view/setup/create-iam-user.php:60
+#: view/setup/create-iam-user.php:62
 msgid "Next: Enter Access Keys"
 msgstr ""
 
@@ -1399,12 +1520,13 @@ msgstr ""
 msgid "Back to Previous Step"
 msgstr ""
 
-#: view/setup/nav.php:15
+#. translators: 1: current step number, 2: total number of steps.
+#: view/setup/nav.php:16
 #, php-format
-msgid "Step %s of %s"
+msgid "Step %1$s of %2$s"
 msgstr ""
 
-#: view/setup/nav.php:18
+#: view/setup/nav.php:19
 msgid "Skip to Settings"
 msgstr ""
 
@@ -1416,64 +1538,65 @@ msgstr ""
 msgid "By default, all new Amazon SES accounts are placed into sandbox mode, which means that you can only send emails to email addresses and domains that are verified with Amazon. To move out of sandbox mode and send emails to any address, you'll need to request production access from Amazon."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:17
+#. translators: 1: URL of the Amazon SES console, 2: the selected AWS region.
+#: view/setup/sandbox-mode.php:18
 #, php-format
 msgid "Log in to the <a href=\"%1$s\" target=\"_blank\">Amazon SES Console</a> and make sure you are in the region <strong>%2$s</strong> that you selected in the previous step."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:29
+#: view/setup/sandbox-mode.php:30
 msgid "In the left navigation menu, click <strong>Account dashboard</strong>."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:30
+#: view/setup/sandbox-mode.php:31
 msgid "In the <strong>Account dashboard</strong> underneath the page header should be a warning notice titled \"Your Amazon SES account is in the sandbox\", click the <strong>View Get Set up page</strong> button."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:31
+#: view/setup/sandbox-mode.php:32
 msgid "On the <strong>Get set up</strong> page, click the <strong>Request production access</strong> button, found in the <strong>Request production access</strong> panel of the <strong>Open tasks</strong> section."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:33
+#: view/setup/sandbox-mode.php:34
 msgid "In the <strong>Request details</strong> form within the <strong>Request production access</strong> page, provide the following information:"
 msgstr ""
 
-#: view/setup/sandbox-mode.php:35
+#: view/setup/sandbox-mode.php:36
 msgid "<strong>Mail Type:</strong> Select \"Transactional\"."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:36
+#: view/setup/sandbox-mode.php:37
 msgid "<strong>Website URL:</strong> Enter your website URL."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:37
+#: view/setup/sandbox-mode.php:38
 msgid "<strong>Additional Contacts (optional):</strong> Enter any additional email addresses that should receive notifications about your Amazon SES account."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:38
+#: view/setup/sandbox-mode.php:39
 msgid "<strong>Preferred Contact Language:</strong> Select your preferred language for receiving notifications from Amazon SES."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:41
+#: view/setup/sandbox-mode.php:42
 msgid "Review your information, agree to the <strong>AWS Service Terms</strong> and <strong>Acceptable Use Policy</strong>, then submit the request."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:44
+#: view/setup/sandbox-mode.php:45
 msgid "Amazon will review your request and typically responds within 24 hours. You will receive an email notification when your request has been processed."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:46
+#: view/setup/sandbox-mode.php:47
 msgid "Note:"
 msgstr ""
 
-#: view/setup/sandbox-mode.php:46
+#: view/setup/sandbox-mode.php:47
 msgid "While your account is in sandbox mode, you can still verify senders and complete the plugin setup. You'll just need to verify any email address you want to send to until production access is granted."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:48
+#: view/setup/sandbox-mode.php:49
 msgid "You can continue setting up this plugin by proceeding to the next step."
 msgstr ""
 
-#: view/setup/sandbox-mode.php:54
+#: view/setup/sandbox-mode.php:55
 msgid "Next: Configure WP Offload SES"
 msgstr ""
 
@@ -1485,52 +1608,53 @@ msgstr ""
 msgid "This setup wizard will guide you through the initial setup of the plugin. Once complete, your site will start sending emails through Amazon SES."
 msgstr ""
 
-#: view/setup/start.php:14
+#. translators: %s: URL of the settings page, skipping setup.
+#: view/setup/start.php:15
 #, php-format
 msgid "If you'd rather configure everything manually, you can <a href=\"%s\">skip setup</a> and enter the settings for the plugin."
 msgstr ""
 
-#: view/setup/start.php:18
+#: view/setup/start.php:19
 msgid "Amazon SES Setup"
 msgstr ""
 
-#: view/setup/start.php:20
+#: view/setup/start.php:21
 msgid "The following steps will walk you through the process of setting up the WP Offload SES plugin. Each step is clearly outlined with screenshots to guide you through these processes:"
 msgstr ""
 
-#: view/setup/start.php:23
+#: view/setup/start.php:24
 msgid "Getting your AWS Access Keys and using them with this plugin"
 msgstr ""
 
-#: view/setup/start.php:24
+#: view/setup/start.php:25
 msgid "Moving your Amazon SES account out of sandbox mode"
 msgstr ""
 
-#: view/setup/start.php:25
+#: view/setup/start.php:26
 msgid "Validating a sender or domain to use Amazon SES"
 msgstr ""
 
-#: view/setup/start.php:26
+#: view/setup/start.php:27
 msgid "Configuring the plugin to send emails over Amazon SES"
 msgstr ""
 
-#: view/setup/start.php:29
+#: view/setup/start.php:30
 msgid "The whole process usually takes 15-30 minutes, depending on your pace and external factors like DNS propagation and Amazons' account verification."
 msgstr ""
 
-#: view/setup/start.php:34
+#: view/setup/start.php:35
 msgid "Text that looks like <code data-wposes-copy>this</code> can be clicked to copy it to your clipboard for easy pasting. <code data-wposes-copy>Try me!</code>"
 msgstr ""
 
-#: view/setup/start.php:39
+#: view/setup/start.php:40
 msgid "When you're ready to begin, click <strong>Get Started</strong> below."
 msgstr ""
 
-#: view/setup/start.php:42
+#: view/setup/start.php:43
 msgid "When you're ready to begin, enter your license key and click <strong>Get Started</strong> below."
 msgstr ""
 
-#: view/setup/start.php:59
+#: view/setup/start.php:60
 msgid "Get Started"
 msgstr ""
 
@@ -1614,83 +1738,89 @@ msgstr ""
 msgid "* Discount applied automatically"
 msgstr ""
 
-#: view/tabs/activity.php:13
+#. translators: %s: upgrade URL.
+#: view/tabs/activity.php:14
 #, php-format
 msgid "<a href=\"%s\">Upgrade</a> to WP Offload SES to search, view, cancel, and resend emails."
 msgstr ""
 
-#: view/tabs/reports.php:25
+#. translators: %s: link to the settings tab.
+#: view/tabs/reports.php:26
 #, php-format
 msgid "<a href=\"%s\">Define your AWS keys</a> to view reports and send statistics."
 msgstr ""
 
-#: view/tabs/reports.php:36
+#: view/tabs/reports.php:37
 msgid "Sending Quota:"
 msgstr ""
 
-#: view/tabs/reports.php:37
+#. translators: %s: the number of emails.
+#: view/tabs/reports.php:39
 #, php-format
 msgid "%s email per 24 hour period"
 msgid_plural "%s emails per 24 hour period"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/tabs/reports.php:38
+#: view/tabs/reports.php:40
 msgid "Max Send Rate:"
 msgstr ""
 
-#: view/tabs/reports.php:39
+#. translators: %s: the number of emails.
+#: view/tabs/reports.php:42
 #, php-format
 msgid "%s email per second"
 msgid_plural "%s emails per second"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/tabs/reports.php:40
+#: view/tabs/reports.php:43
 msgid "Total Sent:"
 msgstr ""
 
-#: view/tabs/reports.php:41
+#. translators: %s: the number of emails.
+#: view/tabs/reports.php:45
 #, php-format
 msgid "%s email sent during the previous 24 hours"
 msgid_plural "%s emails sent during the previous 24 hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/tabs/reports.php:42
+#: view/tabs/reports.php:46
 msgid "Quota Used:"
 msgstr ""
 
-#: view/tabs/reports.php:43
+#. translators: %d: percentage of the sending quota used.
+#: view/tabs/reports.php:48
 #, php-format
 msgid "%d%%"
 msgstr ""
 
-#: view/tabs/reports.php:45
+#: view/tabs/reports.php:50
 msgid "Request Production Access"
 msgstr ""
 
-#: view/tabs/reports.php:64
+#: view/tabs/reports.php:69
 msgid "Activate Your License"
 msgstr ""
 
-#: view/tabs/reports.php:65
+#: view/tabs/reports.php:70
 msgid "To view reports, queue emails, and gain access to email support."
 msgstr ""
 
-#: view/tabs/reports.php:66
+#: view/tabs/reports.php:71
 msgid "Enter License Key"
 msgstr ""
 
-#: view/tabs/reports.php:75
+#: view/tabs/reports.php:80
 msgid "Upgrade to WP Offload SES"
 msgstr ""
 
-#: view/tabs/reports.php:76
+#: view/tabs/reports.php:81
 msgid "And get access to detailed reports, click and open tracking, and more."
 msgstr ""
 
-#: view/tabs/reports.php:77
+#: view/tabs/reports.php:82
 msgid "Upgrade Now"
 msgstr ""
 
@@ -1797,12 +1927,17 @@ msgstr ""
 msgid "Health Report Custom Recipients"
 msgstr ""
 
-#: view/tabs/settings/network-settings.php:179
+#: view/tabs/settings/network-settings.php:144
+msgid "Health Report Failures Only"
+msgstr ""
+
+#. translators: %d: the number of days.
+#: view/tabs/settings/network-settings.php:192
 #, php-format
 msgid "%d days"
 msgstr ""
 
-#: view/tabs/settings/network-settings.php:214
+#: view/tabs/settings/network-settings.php:227
 msgid "Save changes"
 msgstr ""
 
@@ -1831,17 +1966,20 @@ msgstr ""
 msgid "As this is a free plugin, we do not provide support."
 msgstr ""
 
-#: view/wordpress-org-support.php:10
+#. translators: %s: URL of the WordPress.org support forum.
+#: view/wordpress-org-support.php:11
 #, php-format
 msgid "You may ask the WordPress community for help by posting to the <a href=\"%s\">WordPress.org support forum</a>. Response time can range from a few days to a few weeks and will likely be from a non-developer."
 msgstr ""
 
-#: view/wordpress-org-support.php:16
+#. translators: %s: upgrade URL.
+#: view/wordpress-org-support.php:18
 #, php-format
 msgid "If you want a <strong>timely response via email from a developer</strong> who works on this plugin, <a href=\"%s\">upgrade</a> and send us an email."
 msgstr ""
 
-#: view/wordpress-org-support.php:18
+#. translators: %s: URL of the GitHub issues page.
+#: view/wordpress-org-support.php:21
 #, php-format
 msgid "If you've found a bug, please <a href=\"%s\">submit an issue on GitHub</a>."
 msgstr ""

@@ -7,10 +7,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 <td colspan="2" style="padding: 10px 0">
 	<table width="100%" style="border: 1px solid #ccd0d4; border-collapse: collapse;">
 		<tr style="background-color: #f9f9f9;">
-			<th style="padding: 8px 10px;" align="left"><?php esc_html_e( 'Subject', 'wp-offload-ses' ); ?></th>
-			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Emails Sent', 'wp-offload-ses' ); ?></th>
-			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Open Count', 'wp-offload-ses' ); ?></th>
-			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Click Count', 'wp-offload-ses' ); ?></th>
+			<th style="padding: 8px 10px;" align="left"><?php esc_html_e( 'Subject', 'wp-ses' ); ?></th>
+			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Emails Sent', 'wp-ses' ); ?></th>
+			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Open Count', 'wp-ses' ); ?></th>
+			<th style="width:85px; padding: 8px 10px;"><?php esc_html_e( 'Click Count', 'wp-ses' ); ?></th>
 		</tr>
 		<?php
 		foreach ( $sent_emails as $key => $email ) {

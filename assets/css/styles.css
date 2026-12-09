@@ -917,13 +917,21 @@ body.settings_page_wp-offload-ses #wpfooter {
   margin-right: 10px;
 }
 #tab-settings .wposes-enqueue-only-container,
+#tab-settings .wposes-health-report-failures-only-container,
 #tab-general .wposes-enqueue-only-container,
+#tab-general .wposes-health-report-failures-only-container,
 #tab-verified-senders .wposes-enqueue-only-container,
+#tab-verified-senders .wposes-health-report-failures-only-container,
 #tab-send-test-email .wposes-enqueue-only-container,
+#tab-send-test-email .wposes-health-report-failures-only-container,
 #tab-licence .wposes-enqueue-only-container,
+#tab-licence .wposes-health-report-failures-only-container,
 #tab-aws-access-keys .wposes-enqueue-only-container,
+#tab-aws-access-keys .wposes-health-report-failures-only-container,
 #tab-setup-access-keys .wposes-enqueue-only-container,
-#tab-configure-wp-offload-ses .wposes-enqueue-only-container {
+#tab-setup-access-keys .wposes-health-report-failures-only-container,
+#tab-configure-wp-offload-ses .wposes-enqueue-only-container,
+#tab-configure-wp-offload-ses .wposes-health-report-failures-only-container {
   padding-top: 10px;
 }
 

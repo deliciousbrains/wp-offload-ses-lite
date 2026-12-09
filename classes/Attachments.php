@@ -444,6 +444,7 @@ class Attachments {
 			$this->index_exists( $this->email_attachments_table, 'uidx_email_attachment_cid' ) &&
 			$this->index_exists( $this->email_attachments_table, 'uidx_email_attachment' )
 		) {
+			// phpcs:ignore WordPress.DB, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Schema migration of legacy index, table name is internally constructed.
 			$wpdb->query( "ALTER TABLE {$this->email_attachments_table} DROP INDEX uidx_email_attachment" );
 		}
 	}

@@ -11,12 +11,13 @@ $sent_emails = $this->get_health_report()->get_sent_emails();
 <table width="100%">
 	<tr>
 		<td>
-			<h3 style="font-size: 18px; font-weight: normal; margin: 0;"><?php esc_html_e( 'Emails Sent', 'wp-offload-ses' ); ?></h3>
+			<h3 style="font-size: 18px; font-weight: normal; margin: 0;"><?php esc_html_e( 'Emails Sent', 'wp-ses' ); ?></h3>
 			<?php if ( $num_sent ): ?>
 			<p style="margin: 4px 0 0 0;">
 				<?php
 				echo esc_html( sprintf(
-					__( 'Showing %1$s of %2$s different subject lines sent in the past %3$s', 'wp-offload-ses' ),
+					/* translators: 1: number of subject lines shown, 2: total number of subject lines, 3: reporting period, e.g. week. */
+					__( 'Showing %1$s of %2$s different subject lines sent in the past %3$s', 'wp-ses' ),
 					number_format_i18n( count( $sent_emails ) ),
 					number_format_i18n( $num_sent ),
 					$this->get_health_report()->get_reporting_period()

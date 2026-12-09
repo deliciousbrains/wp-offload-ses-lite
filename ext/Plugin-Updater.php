@@ -132,7 +132,6 @@ class Plugin_Updater {
 
 		if ( version_compare( $this->properties['plugin_version'], $result->version, '<' ) ) {
 			$transient_value->response[ $res->plugin ] = $res;
-			$transient_value->checked[ $res->plugin ]  = $result->version;
 		} else {
 			$transient_value->no_update[ $res->plugin ] = $res;
 		}

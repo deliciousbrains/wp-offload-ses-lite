@@ -10,7 +10,7 @@ $args['type'] = 'email';
 
 <tr class="<?php echo esc_attr( $args['tr_class'] ); ?>">
 	<td>
-		<h4><?php esc_html_e( 'Return Path', 'wp-offload-ses' ); ?></h4>
+		<h4><?php esc_html_e( 'Return Path', 'wp-ses' ); ?></h4>
 	</td>
 	<td>
 		<?php echo wp_kses_post( $args['setting_msg'] ); ?>
@@ -18,10 +18,10 @@ $args['type'] = 'email';
 			<?php $this->render_view( 'elements/text-field', $args ); ?>
 		</div>
 		<p>
-			<?php esc_html_e( 'Bounces and email complaints are sent to this address.', 'wp-offload-ses' ); ?>
+			<?php esc_html_e( 'Bounces and email complaints are sent to this address.', 'wp-ses' ); ?>
 			<a class="general-helper" href="#"></a>
 			<span class="helper-message bottom">
-				<?php esc_html_e( 'Amazon requires that you have a process for handling email bounces and complaints. Entering a verified email here to receive notifications about these events fulfills that requirement.', 'wp-offload-ses' ); ?>
+				<?php esc_html_e( 'Amazon requires that you have a process for handling email bounces and complaints. Entering a verified email here to receive notifications about these events fulfills that requirement.', 'wp-ses' ); ?>
 			</span>
 		</p>
 	</td>

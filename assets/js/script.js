@@ -467,6 +467,7 @@
 
 		$( '#wposes-enable-health-report-wrap' ).on( 'click', function( e ) {
 			if ( $( this ).hasClass( 'on' ) ) {
+				$( '.wposes-health-report-failures-only-container' ).show();
 				$( '#wposes-health-report-sub-settings' ).show();
 
 				if ( 'custom' === $( 'select[name="health-report-recipients"]' ).val() ) {
@@ -475,6 +476,7 @@
 					$( '.wposes-health-report-custom-recipients-container' ).hide();
 				}
 			} else {
+				$( '.wposes-health-report-failures-only-container' ).hide();
 				$( '#wposes-health-report-sub-settings' ).hide();
 			}
 		} );

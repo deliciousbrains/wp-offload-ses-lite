@@ -64,7 +64,7 @@ class Email_Worker extends Worker {
 				 */
 				new Error(
 					Error::$job_retrieval_failure,
-					__( 'There was an error retrieving the job while processing the queue.', 'wp-offload-ses' )
+					__( 'There was an error retrieving the job while processing the queue.', 'wp-ses' )
 				);
 			}
 
@@ -110,7 +110,7 @@ class Email_Worker extends Worker {
 			 */
 			new Error(
 				Error::$cmd_construction_failure,
-				__( 'There was an error constructing the job while processing the queue.', 'wp-offload-ses' )
+				__( 'There was an error constructing the job while processing the queue.', 'wp-ses' )
 			);
 
 			return false;

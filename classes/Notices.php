@@ -463,7 +463,7 @@ class Notices {
 			'wposes_notice',
 			array(
 				'strings' => array(
-					'dismiss_notice_error' => __( 'Error dismissing notice.', 'wp-offload-ses' ),
+					'dismiss_notice_error' => __( 'Error dismissing notice.', 'wp-ses' ),
 				),
 				'nonces'  => array(
 					'dismiss_notice' => wp_create_nonce( 'wposes-dismiss-notice' ),
@@ -479,7 +479,7 @@ class Notices {
 		$this->wp_offload_ses->verify_ajax_request();
 
 		if ( ! isset( $_POST['notice_id'] ) || ! ( $notice_id = sanitize_text_field( $_POST['notice_id'] ) ) ) { // phpcs:ignore
-			$out = array( 'error' => __( 'Invalid notice ID.', 'wp-offload-ses' ) );
+			$out = array( 'error' => __( 'Invalid notice ID.', 'wp-ses' ) );
 			$this->wp_offload_ses->end_ajax( $out );
 		}
 

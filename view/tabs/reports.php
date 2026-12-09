@@ -22,7 +22,8 @@ if ( $hide_stats && constant( $hide_stats ) ) {
 	<?php elseif ( $this->get_aws()->needs_access_keys() ): ?>
 		<div class="wposes-need-help wposes-error inline">
 			<span class="dashicons dashicons-info"></span>
-			<?php echo wp_kses( sprintf( __( '<a href="%s">Define your AWS keys</a> to view reports and send statistics.', 'wp-offload-ses' ), '#settings' ), array( 'a' => array( 'href' => array() ) ) ); ?>
+			<?php /* translators: %s: link to the settings tab. */ ?>
+			<?php echo wp_kses( sprintf( __( '<a href="%s">Define your AWS keys</a> to view reports and send statistics.', 'wp-ses' ), '#settings' ), array( 'a' => array( 'href' => array() ) ) ); ?>
 		</div>
 	<?php else: ?>
 		<?php
@@ -33,16 +34,20 @@ if ( $hide_stats && constant( $hide_stats ) ) {
 		?>
 		<div class="wposes-notice inline subtle wposes-quota">
 			<dl>
-				<dt><?php esc_html_e( 'Sending Quota:', 'wp-offload-ses' ); ?></dt>
-				<dd><?php echo esc_html( sprintf( _n( '%s email per 24 hour period', '%s emails per 24 hour period', $quota['limit'], 'wp-offload-ses' ), $quota['limit'] ) ); ?></dd>
-				<dt><?php esc_html_e( 'Max Send Rate:', 'wp-offload-ses' ); ?></dt>
-				<dd><?php echo esc_html( sprintf( _n( '%s email per second', '%s emails per second', $quota['rate'], 'wp-offload-ses' ), $quota['rate'] ) ); ?></dd>
-				<dt><?php esc_html_e( 'Total Sent:', 'wp-offload-ses' ); ?></dt>
-				<dd><?php echo esc_html( sprintf( _n( '%s email sent during the previous 24 hours', '%s emails sent during the previous 24 hours', $quota['sent'], 'wp-offload-ses' ), $quota['sent'] ) ); ?></dd>
-				<dt><?php esc_html_e( 'Quota Used:', 'wp-offload-ses' ); ?></dt>
-				<dd><?php echo esc_html( sprintf( __( '%d%%', 'wp-offload-ses' ), $quota['used'] ) ); ?></dd>
+				<dt><?php esc_html_e( 'Sending Quota:', 'wp-ses' ); ?></dt>
+				<?php /* translators: %s: the number of emails. */ ?>
+				<dd><?php echo esc_html( sprintf( _n( '%s email per 24 hour period', '%s emails per 24 hour period', $quota['limit'], 'wp-ses' ), $quota['limit'] ) ); ?></dd>
+				<dt><?php esc_html_e( 'Max Send Rate:', 'wp-ses' ); ?></dt>
+				<?php /* translators: %s: the number of emails. */ ?>
+				<dd><?php echo esc_html( sprintf( _n( '%s email per second', '%s emails per second', $quota['rate'], 'wp-ses' ), $quota['rate'] ) ); ?></dd>
+				<dt><?php esc_html_e( 'Total Sent:', 'wp-ses' ); ?></dt>
+				<?php /* translators: %s: the number of emails. */ ?>
+				<dd><?php echo esc_html( sprintf( _n( '%s email sent during the previous 24 hours', '%s emails sent during the previous 24 hours', $quota['sent'], 'wp-ses' ), $quota['sent'] ) ); ?></dd>
+				<dt><?php esc_html_e( 'Quota Used:', 'wp-ses' ); ?></dt>
+				<?php /* translators: %d: percentage of the sending quota used. */ ?>
+				<dd><?php echo esc_html( sprintf( __( '%d%%', 'wp-ses' ), $quota['used'] ) ); ?></dd>
 			</dl>
-			<p><a href="https://console.aws.amazon.com/ses/" target="_blank"><?php esc_html_e( 'Request Production Access', 'wp-offload-ses' ); ?></a></p>
+			<p><a href="https://console.aws.amazon.com/ses/" target="_blank"><?php esc_html_e( 'Request Production Access', 'wp-ses' ); ?></a></p>
 		</div>
 		<?php else: ?>
 		<div class="notice error inline wposes-notice">
@@ -61,9 +66,9 @@ if ( $hide_stats && constant( $hide_stats ) ) {
 			?>
 			<div id="wposes-reports-bg">
 				<div id="wposes-reports-prompt">
-					<h2><?php esc_html_e( 'Activate Your License', 'wp-offload-ses' ); ?></h2>
-					<p><?php esc_html_e( 'To view reports, queue emails, and gain access to email support.', 'wp-offload-ses' ); ?></p>
-					<a class="button button-primary" href="#licence"><?php esc_html_e( 'Enter License Key', 'wp-offload-ses' ); ?></a>
+					<h2><?php esc_html_e( 'Activate Your License', 'wp-ses' ); ?></h2>
+					<p><?php esc_html_e( 'To view reports, queue emails, and gain access to email support.', 'wp-ses' ); ?></p>
+					<a class="button button-primary" href="#licence"><?php esc_html_e( 'Enter License Key', 'wp-ses' ); ?></a>
 				</div>
 			</div>
 			<?php
@@ -72,9 +77,9 @@ if ( $hide_stats && constant( $hide_stats ) ) {
 		?>
 		<div id="wposes-reports-bg">
 			<div id="wposes-reports-prompt">
-				<h2><?php esc_html_e( 'Upgrade to WP Offload SES', 'wp-offload-ses' ); ?></h2>
-				<p><?php esc_html_e( 'And get access to detailed reports, click and open tracking, and more.', 'wp-offload-ses' ); ?></p>
-				<a class="button button-primary" href="<?php echo esc_url( $this->dbrains_url( '/wp-offload-ses/' ) ); ?>"><?php esc_html_e( 'Upgrade Now', 'wp-offload-ses' ); ?></a>
+				<h2><?php esc_html_e( 'Upgrade to WP Offload SES', 'wp-ses' ); ?></h2>
+				<p><?php esc_html_e( 'And get access to detailed reports, click and open tracking, and more.', 'wp-ses' ); ?></p>
+				<a class="button button-primary" href="<?php echo esc_url( $this->dbrains_url( '/wp-offload-ses/' ) ); ?>"><?php esc_html_e( 'Upgrade Now', 'wp-ses' ); ?></a>
 			</div>
 		</div>
 		<?php

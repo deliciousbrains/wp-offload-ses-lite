@@ -162,7 +162,7 @@ class Command_Pool {
 				if ( ! $job ) {
 					new Error(
 						Error::$job_retrieval_failure,
-						__( 'Failed to retrieve the job while executing the command pool.', 'wp-offload-ses' ),
+						__( 'Failed to retrieve the job while executing the command pool.', 'wp-ses' ),
 						(string) $id
 					);
 
@@ -219,7 +219,7 @@ class Command_Pool {
 				if ( ! $job ) {
 					new Error(
 						Error::$job_retrieval_failure,
-						__( 'Failed to retrieve the job while executing the command pool.', 'wp-offload-ses' ),
+						__( 'Failed to retrieve the job while executing the command pool.', 'wp-ses' ),
 						(string) $id
 					);
 

@@ -288,7 +288,7 @@ class Email_Events {
 		if ( ! isset( $args['email_id'] ) || ! isset( $args['email_click_id'] ) || ! isset( $args['hash'] ) || ! isset( $args['email_click_url'] ) ) {
 			return new WP_Error(
 				'invalid_request',
-				__( 'The request you made was invalid.', 'wp-offload-ses' ),
+				__( 'The request you made was invalid.', 'wp-ses' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -302,7 +302,7 @@ class Email_Events {
 		) {
 			return new WP_Error(
 				'invalid_request',
-				__( 'The request you made was invalid.', 'wp-offload-ses' ),
+				__( 'The request you made was invalid.', 'wp-ses' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -361,7 +361,7 @@ class Email_Events {
 		if ( ! isset( $args['email_id'] ) || ! isset( $args['hash'] ) ) {
 			return new WP_Error(
 				'invalid_request',
-				__( 'The request you made was invalid.', 'wp-offload-ses' ),
+				__( 'The request you made was invalid.', 'wp-ses' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -370,7 +370,7 @@ class Email_Events {
 		if ( ! $this->verify_hmac_hash( $args['email_id'], $args['hash'] ) ) {
 			return new WP_Error(
 				'invalid_request',
-				__( 'The request you made was invalid.', 'wp-offload-ses' ),
+				__( 'The request you made was invalid.', 'wp-ses' ),
 				array( 'status' => 404 )
 			);
 		}

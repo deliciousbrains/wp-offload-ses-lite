@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div id="tab-general" data-prefix="wposes" class="wposes-tab wposes-content">
 
-	<h3><?php esc_html_e( 'General Settings', 'wp-offload-ses' ); ?></h3>
+	<h3><?php esc_html_e( 'General Settings', 'wp-ses' ); ?></h3>
 
 	<form id="wposes-settings-form" method="post">
 		<input type="hidden" name="action" value="save"/>
@@ -36,9 +36,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</td>
 				<td>
 					<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-					<h4><?php esc_html_e( 'Send Mail Using SES', 'wp-offload-ses' ); ?></h4>
+					<h4><?php esc_html_e( 'Send Mail Using SES', 'wp-ses' ); ?></h4>
 					<p>
-						<?php esc_html_e( 'Route all outgoing emails through SES.', 'wp-offload-ses' ); ?>
+						<?php esc_html_e( 'Route all outgoing emails through SES.', 'wp-ses' ); ?>
 					</p>
 
 					<?php
@@ -49,19 +49,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 					<div class="<?php echo esc_attr( $args['tr_class'] ); ?>" <?php echo wp_kses_post( $style ); ?>>
 						<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-						<h4><?php esc_html_e( 'Enqueue Only', 'wp-offload-ses' ); ?></h4>
+						<h4><?php esc_html_e( 'Enqueue Only', 'wp-ses' ); ?></h4>
 						<p>
 							<label>
 								<input type="hidden" name="<?php echo esc_attr( $args['key'] ); ?>" value="0"/>
-								<input type="checkbox" name="<?php echo esc_attr( $args['key'] ); ?>" value="1" <?php checked( $args['value'], 1 ); ?> />
-								<?php esc_html_e( 'Queue email, but do not send it.', 'wp-offload-ses' ); ?>
+								<input type="checkbox" name="<?php echo esc_attr( $args['key'] ); ?>" value="1" <?php checked( $args['value'], 1 ); ?>  <?php disabled( $args['disabled'] ); ?> />
+								<?php esc_html_e( 'Queue email, but do not send it.', 'wp-ses' ); ?>
 							</label>
 							<a class="general-helper" href="#"></a>
 							<span class="helper-message bottom">
 								<?php
 								esc_html_e(
 									'Capture new outbound emails in the database without sending the emails to Amazon SES. Useful for development, staging, or temporarily pausing all emails. Disabling this setting will cause queued emails to start sending.',
-									'wp-offload-ses'
+									'wp-ses'
 								);
 								?>
 							</span>
@@ -77,19 +77,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</td>
 				<td>
 					<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-					<h4><?php esc_html_e( 'Enable Open Tracking', 'wp-offload-ses' ); ?></h4>
+					<h4><?php esc_html_e( 'Enable Open Tracking', 'wp-ses' ); ?></h4>
 					<p>
-						<?php esc_html_e( 'Log when an email is opened.', 'wp-offload-ses' ); ?>
+						<?php esc_html_e( 'Log when an email is opened.', 'wp-ses' ); ?>
 						<a class="general-helper" href="#"></a>
 						<span class="helper-message bottom">
 							<?php
 							esc_html_e(
 								'When enabled, WP Offload SES will insert a transparent 1x1 pixel into emails so email opens can be tracked.',
-								'wp-offload-ses'
+								'wp-ses'
 							);
 
 							if ( ! $this->is_pro() ) {
-								esc_html_e( ' Upgrade to WP Offload SES Pro to view open tracking reports.', 'wp-offload-ses' );
+								esc_html_e( ' Upgrade to WP Offload SES Pro to view open tracking reports.', 'wp-ses' );
 							}
 							?>
 						</span>
@@ -104,21 +104,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</td>
 				<td>
 					<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-					<h4><?php esc_html_e( 'Enable Click Tracking', 'wp-offload-ses' ); ?></h4>
+					<h4><?php esc_html_e( 'Enable Click Tracking', 'wp-ses' ); ?></h4>
 					<p>
-						<?php esc_html_e( 'Log any links clicked in emails.', 'wp-offload-ses' ); ?>
+						<?php esc_html_e( 'Log any links clicked in emails.', 'wp-ses' ); ?>
 						<a class="general-helper" href="#"></a>
 						<span class="helper-message bottom">
 							<?php
 							esc_html_e(
 								'When enabled, WP Offload SES will alter the links in emails sent so that clicks can be tracked before redirecting the recipient to the original link destination.',
-								'wp-offload-ses'
+								'wp-ses'
 							);
 
 							if ( ! $this->is_pro() ) {
 								esc_html_e(
 									' Upgrade to WP Offload SES Pro to view click tracking reports.',
-									'wp-offload-ses'
+									'wp-ses'
 								);
 							}
 							?>
@@ -149,13 +149,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<td colspan="2">
 					<p>
 						<button type="submit" class="button button-primary">
-							<?php esc_html_e( 'Save Changes', 'wp-offload-ses' ); ?>
+							<?php esc_html_e( 'Save Changes', 'wp-ses' ); ?>
 						</button>
 						<a
 							class="wposes-launch-setup-wizard"
 							href="<?php echo esc_url( $this->get_plugin_page_url( array( 'setup-wizard' => true ), 'self' ) ); ?>"
 						>
-							<?php esc_html_e( 'Launch Setup Wizard', 'wp-offload-ses' ); ?>
+							<?php esc_html_e( 'Launch Setup Wizard', 'wp-ses' ); ?>
 						</a>
 					</p>
 				</td>

@@ -8,7 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<td width="350" style="padding: 20px 0 20px 20px;">
 			<p style="font-size: 10px;"><?php
 				echo esc_html( sprintf(
-					__( 'You received this email because the Email Sending Health Report is enabled in your %s settings. Simply turn it off to stop these emails.', 'wp-offload-ses' ),
+					/* translators: %s: plugin name. */
+					__( 'You received this email because the Email Sending Health Report is enabled in your %s settings. Simply turn it off to stop these emails.', 'wp-ses' ),
 					$this->get_health_report()->get_plugin_name()
 				) );
 				?>

@@ -350,16 +350,16 @@ class WP_Offload_SES extends Plugin_Base {
 	public function plugin_deactivated_notice() {
 		if ( false !== ( $deactivated_notice_id = get_transient( 'wposes_deactivated_notice_id' ) ) ) {
 			if ( '1' === $deactivated_notice_id ) {
-				$title   = __( 'WP Offload SES Activation', 'wp-offload-ses' );
+				$title   = __( 'WP Offload SES Activation', 'wp-ses' );
 				$message = __(
 					"WP Offload SES Lite and WP Offload SES cannot both be active. We've automatically deactivated WP Offload SES Lite.",
-					'wp-offload-ses'
+					'wp-ses'
 				);
 			} else {
-				$title   = __( 'WP Offload SES Lite Activation', 'wp-offload-ses' );
+				$title   = __( 'WP Offload SES Lite Activation', 'wp-ses' );
 				$message = __(
 					"WP Offload SES Lite and WP Offload SES cannot both be active. We've automatically deactivated WP Offload SES.",
-					'wp-offload-ses'
+					'wp-ses'
 				);
 			}
 
@@ -405,8 +405,7 @@ class WP_Offload_SES extends Plugin_Base {
 	 */
 	public function plugin_load() {
 		wp_enqueue_script( 'jquery-ui-datepicker' );
-		wp_register_style( 'jquery-ui', '//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css', array(), '1.11.2' );
-		wp_enqueue_style( 'jquery-ui' );
+		$this->enqueue_style( 'wposes-jquery-ui', 'assets/css/jquery-ui/jquery-ui.min' );
 
 		add_action( 'network_admin_notices', array( $this, 'settings_saved_notice' ) );
 
@@ -442,23 +441,22 @@ class WP_Offload_SES extends Plugin_Base {
 				'strings'            => apply_filters(
 					'wposes_js_strings',
 					array(
-						'get_diagnostic_info'       => __( 'Getting diagnostic info...', 'wp-offload-ses' ),
-						'get_diagnostic_info_error' => __( 'Error getting diagnostic info: ', 'wp-offload-ses' ),
-						// Mimic WP Core's notice text, therefore no translation needed here.
-						'settings_saved'            => __( 'Settings saved.' ),
+						'get_diagnostic_info'       => __( 'Getting diagnostic info...', 'wp-ses' ),
+						'get_diagnostic_info_error' => __( 'Error getting diagnostic info: ', 'wp-ses' ),
+						'settings_saved'            => __( 'Settings saved.', 'wp-ses' ),
 						'domain_invalid'            => __(
 							'Please enter a valid domain name (without http:// or https://',
-							'wp-offload-ses'
+							'wp-ses'
 						),
-						'email_invalid'             => __( 'Please enter a valid email address.', 'wp-offload-ses' ),
+						'email_invalid'             => __( 'Please enter a valid email address.', 'wp-ses' ),
 						'not_shown_placeholder'     => _x(
 							'-- not shown --',
 							'placeholder for hidden access key, 39 char max',
-							'wp-offload-ses'
+							'wp-ses'
 						),
 						'email_not_verified'        => __(
 							'Please enter a valid email address that has been verified with Amazon SES.',
-							'wp-offload-ses'
+							'wp-ses'
 						),
 					)
 				),
@@ -583,7 +581,7 @@ class WP_Offload_SES extends Plugin_Base {
 	 */
 	public function plugin_actions_settings_link( array $links, string $file ): array {
 		$url           = $this->get_plugin_page_url( array(), 'self' );
-		$text          = __( 'Settings', 'wp-offload-ses' );
+		$text          = __( 'Settings', 'wp-ses' );
 		$settings_link = '<a href="' . $url . '">' . esc_html( $text ) . '</a>';
 
 		if ( is_multisite() && ! is_network_admin() && ! $this->settings->get_setting( 'enable-subsite-settings' ) ) {
@@ -624,15 +622,15 @@ class WP_Offload_SES extends Plugin_Base {
 		$tabs = array();
 
 		if ( $this->is_plugin_setup() ) {
-			$tabs['reports']  = _x( 'Reports', 'Show the reports tab', 'wp-offload-ses' );
-			$tabs['activity'] = _x( 'Activity', 'Show the activity tab', 'wp-offload-ses' );
-			$tabs['settings'] = _x( 'Settings', 'Show the settings tab', 'wp-offload-ses' );
+			$tabs['reports']  = _x( 'Reports', 'Show the reports tab', 'wp-ses' );
+			$tabs['activity'] = _x( 'Activity', 'Show the activity tab', 'wp-ses' );
+			$tabs['settings'] = _x( 'Settings', 'Show the settings tab', 'wp-ses' );
 		} else {
-			$tabs['start'] = _x( 'Setup', 'Show the setup wizard', 'wp-offload-ses' );
+			$tabs['start'] = _x( 'Setup', 'Show the setup wizard', 'wp-ses' );
 		}
 
 		if ( is_super_admin() ) {
-			$tabs['support'] = _x( 'Support', 'Show the support tab', 'wp-offload-ses' );
+			$tabs['support'] = _x( 'Support', 'Show the support tab', 'wp-ses' );
 		}
 
 		return apply_filters( 'wposes_settings_tabs', $tabs );
@@ -660,21 +658,21 @@ class WP_Offload_SES extends Plugin_Base {
 		}
 
 		if ( is_multisite() && ! is_network_admin() ) {
-			$tabs['network-settings'] = _x( 'Network Settings', 'Show the network settings tab', 'wp-offload-ses' );
+			$tabs['network-settings'] = _x( 'Network Settings', 'Show the network settings tab', 'wp-ses' );
 		}
 
 		if ( $show_settings_tabs ) {
-			$tabs['general'] = _x( 'General', 'Show the general settings tab', 'wp-offload-ses' );
+			$tabs['general'] = _x( 'General', 'Show the general settings tab', 'wp-ses' );
 
 			if ( ! $hide_senders ) {
-				$tabs['verified-senders'] = _x( 'Verified Senders', 'Show the verified senders tab', 'wp-offload-ses' );
+				$tabs['verified-senders'] = _x( 'Verified Senders', 'Show the verified senders tab', 'wp-ses' );
 			}
 		}
 
-		$tabs['send-test-email'] = _x( 'Send Test Email', 'Show the send test email tab', 'wp-offload-ses' );
+		$tabs['send-test-email'] = _x( 'Send Test Email', 'Show the send test email tab', 'wp-ses' );
 
 		if ( $show_settings_tabs ) {
-			$tabs['aws-access-keys'] = _x( 'AWS Access Keys', 'Show the AWS access keys tab', 'wp-offload-ses' );
+			$tabs['aws-access-keys'] = _x( 'AWS Access Keys', 'Show the AWS access keys tab', 'wp-ses' );
 		}
 
 		return apply_filters( 'wposes_settings_sub_nav_tabs', $tabs );
@@ -703,10 +701,10 @@ class WP_Offload_SES extends Plugin_Base {
 	 * @return string
 	 */
 	public function get_plugin_page_title(): string {
-		$title = __( 'Offload SES Lite', 'wp-offload-ses' );
+		$title = __( 'Offload SES Lite', 'wp-ses' );
 
 		if ( $this->is_pro() ) {
-			$title = __( 'Offload SES', 'wp-offload-ses' );
+			$title = __( 'Offload SES', 'wp-ses' );
 		}
 
 		return $title;
@@ -768,16 +766,16 @@ class WP_Offload_SES extends Plugin_Base {
 	public function get_email_status_i18n( string $status ): string {
 		switch ( $status ) {
 			case 'sent':
-				$i18n = __( 'Sent', 'wp-offload-ses' );
+				$i18n = __( 'Sent', 'wp-ses' );
 				break;
 			case 'queued':
-				$i18n = __( 'Queued', 'wp-offload-ses' );
+				$i18n = __( 'Queued', 'wp-ses' );
 				break;
 			case 'failed':
-				$i18n = __( 'Failed', 'wp-offload-ses' );
+				$i18n = __( 'Failed', 'wp-ses' );
 				break;
 			case 'cancelled':
-				$i18n = __( 'Cancelled', 'wp-offload-ses' );
+				$i18n = __( 'Cancelled', 'wp-ses' );
 				break;
 			default:
 				$i18n = $status;
@@ -807,19 +805,19 @@ class WP_Offload_SES extends Plugin_Base {
 	 */
 	public function get_email_status_options(): array {
 		$options = array(
-			'_'   => __( '-- Please Select --', 'wp-offload-ses' ),
-			'all' => __( 'All (fast)', 'wp-offload-ses' ),
+			'_'   => __( '-- Please Select --', 'wp-ses' ),
+			'all' => __( 'All (fast)', 'wp-ses' ),
 		);
 
 		if ( is_multisite() && ! is_network_admin() ) {
-			$options['all'] = __( 'All', 'wp-offload-ses' );
+			$options['all'] = __( 'All', 'wp-ses' );
 		}
 
 		foreach ( $this->get_email_statuses() as $status ) {
 			$options[ $status ] = $this->get_email_status_i18n( $status );
 		}
 
-		$options['not_queued'] = __( 'Not Queued', 'wp-offload-ses' );
+		$options['not_queued'] = __( 'Not Queued', 'wp-ses' );
 
 		return $options;
 	}
@@ -838,39 +836,39 @@ class WP_Offload_SES extends Plugin_Base {
 
 		$actions['view'] = '<a class="wposes-view-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 			'View Email',
-			'wp-offload-ses'
+			'wp-ses'
 		) . '</a>';
 
 		switch ( $status ) {
 			case 'sent':
 				$actions['resend'] = '<a class="wposes-resend-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 					'Resend',
-					'wp-offload-ses'
+					'wp-ses'
 				) . '</a>';
 				break;
 			case 'queued':
 				$actions['cancel'] = '<a class="wposes-cancel-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 					'Cancel',
-					'wp-offload-ses'
+					'wp-ses'
 				) . '</a>';
 				break;
 			case 'failed':
 				$actions['retry'] = '<a class="wposes-resend-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 					'Retry',
-					'wp-offload-ses'
+					'wp-ses'
 				) . '</a>';
 				break;
 			case 'cancelled':
 				$actions['send'] = '<a class="wposes-resend-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 					'Send',
-					'wp-offload-ses'
+					'wp-ses'
 				) . '</a>';
 				break;
 		}
 
 		$actions['delete'] = '<a class="wposes-delete-email' . $disabled . '" data-email="' . $id . '" href="#activity">' . __(
 			'Delete Permanently',
-			'wp-offload-ses'
+			'wp-ses'
 		) . '</a>';
 
 		return $actions;
@@ -970,7 +968,7 @@ class WP_Offload_SES extends Plugin_Base {
 		$key_id     = filter_input( INPUT_POST, 'aws-access-key-id' );
 		$secret_key = filter_input( INPUT_POST, 'aws-secret-access-key' );
 		$response   = array(
-			'message' => __( 'Access keys updated successfully.', 'wp-offload-ses' ),
+			'message' => __( 'Access keys updated successfully.', 'wp-ses' ),
 		);
 
 		if ( Amazon_Web_Services::is_any_access_key_constant_defined() ) {
@@ -978,7 +976,7 @@ class WP_Offload_SES extends Plugin_Base {
 				array(
 					'message'             => __(
 						'All access key constants must be removed before keys can be set in the database.',
-						'wp-offload-ses'
+						'wp-ses'
 					),
 					'access_keys_defined' => true,
 				)
@@ -990,7 +988,7 @@ class WP_Offload_SES extends Plugin_Base {
 		} else {
 			wp_send_json_error(
 				array(
-					'message' => __( 'The Access Key ID must be set.', 'wp-offload-ses' ),
+					'message' => __( 'The Access Key ID must be set.', 'wp-ses' ),
 				)
 			);
 		}
@@ -1000,7 +998,7 @@ class WP_Offload_SES extends Plugin_Base {
 			_x(
 				'-- not shown --',
 				'placeholder for hidden access key, 39 char max',
-				'wp-offload-ses'
+				'wp-ses'
 			) !== $secret_key ||
 			! $this->settings->get_setting( 'aws-secret-access-key' )
 		) {
@@ -1010,7 +1008,7 @@ class WP_Offload_SES extends Plugin_Base {
 					array(
 						'message' => __(
 							'The Secret Access Key must be at least 40 characters long.',
-							'wp-offload-ses'
+							'wp-ses'
 						),
 					)
 				);
@@ -1022,7 +1020,7 @@ class WP_Offload_SES extends Plugin_Base {
 		if ( ! $this->get_ses_api()->check_access_keys( true ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'The provided access keys are invalid.', 'wp-offload-ses' ),
+					'message' => __( 'The provided access keys are invalid.', 'wp-ses' ),
 				)
 			);
 		}
@@ -1042,7 +1040,7 @@ class WP_Offload_SES extends Plugin_Base {
 
 		wp_send_json_success(
 			array(
-				'message' => __( 'Access keys removed from the database successfully.', 'wp-offload-ses' ),
+				'message' => __( 'Access keys removed from the database successfully.', 'wp-ses' ),
 			)
 		);
 	}
@@ -1164,11 +1162,12 @@ class WP_Offload_SES extends Plugin_Base {
 		$current_user = wp_get_current_user();
 		$username     = $current_user->display_name;
 		$to           = filter_input( INPUT_POST, 'email_address' );
-		$subject      = __( 'WP Offload SES Test Email', 'wp-offload-ses' );
+		$subject      = __( 'WP Offload SES Test Email', 'wp-ses' );
 		$content      = sprintf(
+			/* translators: %s: display name of the current user. */
 			__(
 				"Hi %s,\n\nAre you seeing this email? You are? Well awesome - that means you're all set to start sending emails from your site via Amazon SES 🎉",
-				'wp-offload-ses'
+				'wp-ses'
 			),
 			$username
 		);
@@ -1194,7 +1193,7 @@ class WP_Offload_SES extends Plugin_Base {
 
 		if ( empty( $email_status ) ) {
 			wp_send_json_error(
-				__( 'An email status must be supplied.', 'wp-offload-ses' )
+				__( 'An email status must be supplied.', 'wp-ses' )
 			);
 		}
 
@@ -1217,11 +1216,11 @@ class WP_Offload_SES extends Plugin_Base {
 			empty( $_POST['action'] ) ||
 			! wp_verify_nonce( sanitize_key( $_POST['_nonce'] ), sanitize_key( $_POST['action'] ) )
 		) { // phpcs:ignore
-			wp_die( esc_html( __( 'Cheatin&#8217; eh?', 'wp-offload-ses' ) ) );
+			wp_die( esc_html( __( 'Cheatin&#8217; eh?', 'wp-ses' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html( __( 'You do not have sufficient permissions to access this page.', 'wp-offload-ses' ) ) );
+			wp_die( esc_html( __( 'You do not have sufficient permissions to access this page.', 'wp-ses' ) ) );
 		}
 	}
 
@@ -1250,7 +1249,7 @@ class WP_Offload_SES extends Plugin_Base {
 
 		$message  = __(
 			'We\'ve noticed that emails are being sent from the following unverified email addresses:',
-			'wp-offload-ses'
+			'wp-ses'
 		);
 		$message .= '<ul>';
 
@@ -1261,9 +1260,10 @@ class WP_Offload_SES extends Plugin_Base {
 
 		$message .= '</ul>';
 		$message .= sprintf(
+			/* translators: %s: link to the verified senders settings. */
 			__(
 				'Please <a href="%s">verify these email addresses</a> with Amazon, or use an email address that has already been verified.',
-				'wp-offload-ses'
+				'wp-ses'
 			),
 			'#verified-senders'
 		);
@@ -1288,7 +1288,7 @@ class WP_Offload_SES extends Plugin_Base {
 		if ( Amazon_Web_Services::is_any_access_key_constant_defined() && ! $this->get_ses_api()->check_access_keys() ) {
 			$message = __(
 				'Your AWS Access Keys are invalid, please check the credentials you have defined in your wp-config.php and refresh this page.',
-				'wp-offload-ses'
+				'wp-ses'
 			);
 			$args    = array(
 				'type'                  => 'error',
@@ -1314,7 +1314,7 @@ class WP_Offload_SES extends Plugin_Base {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin notice parameters, matching WordPress core behavior
 		if ( isset( $_GET['updated'] ) && isset( $_GET['page'] ) ) {
 			// For back-compat with plugins that don't use the Settings API and just set updated=1 in the redirect.
-			add_settings_error( 'general', 'settings_updated', __( 'Settings saved.' ), 'updated' );
+			add_settings_error( 'general', 'settings_updated', __( 'Settings saved.', 'wp-ses' ), 'updated' );
 		}
 		settings_errors();
 	}
@@ -1340,7 +1340,7 @@ class WP_Offload_SES extends Plugin_Base {
 				$this->get_settings_nonce_key()
 			)
 		) { // input var okay
-			die( esc_html( __( "Cheatin' eh?", 'wp-offload-ses' ) ) );
+			die( esc_html( __( "Cheatin' eh?", 'wp-ses' ) ) );
 		}
 
 		if ( ! empty( $_POST['override-network-settings'] ) && sanitize_text_field( wp_unslash( $_POST['override-network-settings'] ) ) ) {
@@ -1383,7 +1383,7 @@ class WP_Offload_SES extends Plugin_Base {
 				$this->get_settings_nonce_key()
 			)
 		) { // input var okay
-			die( esc_html( __( "Cheatin' eh?", 'wp-offload-ses' ) ) );
+			die( esc_html( __( "Cheatin' eh?", 'wp-ses' ) ) );
 		}
 
 		do_action( 'wposes_pre_save_settings' );
@@ -1458,7 +1458,7 @@ class WP_Offload_SES extends Plugin_Base {
 		}
 
 		$url  = $this->dbrains_url( $path, $args, $hash );
-		$text = __( 'More&nbsp;info&nbsp;&raquo;', 'wp-offload-ses' );
+		$text = __( 'More&nbsp;info&nbsp;&raquo;', 'wp-ses' );
 		$link = Utils::dbrains_link( $url, $text );
 
 		return wp_kses_post( sprintf( '<span class="more-info">%s</span>', $link ) );
@@ -1498,35 +1498,61 @@ class WP_Offload_SES extends Plugin_Base {
 			$url_method = 'network';
 		}
 
+		$activity_args = array(
+			'status' => 'failed',
+			'hash'   => 'activity',
+		);
+		$activity_url  = $this->get_plugin_page_url( $activity_args, $url_method );
+		$doc_url       = $this->get_debugging_doc_url();
+
 		$message = sprintf(
+			/* translators: 1: URL of the failed emails in the Activity tab, 2: URL of the doc on debugging failed emails. */
 			__(
 				'<strong>WP Offload SES &mdash; </strong> One or more emails have failed to send. <a href="%1$s">View failures in the Activity tab</a> or <a href="%2$s">check out our doc for debugging failed emails</a>.',
-				'wp-offload-ses'
+				'wp-ses'
 			),
-			$this->get_plugin_page_url(
-				array(
-					'status' => 'failed',
-					'hash'   => 'activity',
-				),
-				$url_method
-			),
-			$this->dbrains_url(
-				'/wp-offload-ses/doc/general-debugging/',
-				array(
-					'utm_campaign' => 'error+messages',
-				)
-			)
+			$activity_url,
+			$doc_url
 		);
 
+		$this->add_sending_error_notice( $message );
+	}
+
+	/**
+	 * Adds an error notice about sending, shown on the current site to every
+	 * user who can manage the plugin until one of them dismisses it.
+	 *
+	 * @param string $message   The notice message.
+	 * @param string $custom_id Optional. An ID for the notice, so it can be
+	 *                          found and removed later. Without one, the ID
+	 *                          is derived from the message.
+	 */
+	public function add_sending_error_notice( string $message, string $custom_id = '' ) {
 		$args = array(
 			'type'              => 'error',
 			'only_show_to_user' => false,
 			'flash'             => false,
 			'remove_on_dismiss' => true,
 			'subsite'           => true,
+			'custom_id'         => $custom_id,
 		);
 
 		$this->get_notices()->add_notice( $message, $args );
+	}
+
+	/**
+	 * Gets the URL of the doc on debugging failed emails.
+	 *
+	 * The URL is not escaped.
+	 *
+	 * @return string
+	 */
+	public function get_debugging_doc_url(): string {
+		$args = array(
+			'utm_campaign' => 'error+messages',
+		);
+
+		return $this->dbrains_url( '/wp-offload-ses/doc/general-debugging/', $args );
 	}
 
 	/**
@@ -1576,7 +1602,7 @@ class WP_Offload_SES extends Plugin_Base {
 		if ( ! $this->has_valid_recipient( $recipient ) ) {
 			new Error(
 				Error::$mail_no_recipient,
-				__( 'wp_mail() was called with no valid recipient. The email was not logged, queued or sent.', 'wp-offload-ses' ),
+				__( 'wp_mail() was called with no valid recipient. The email was not logged, queued or sent.', 'wp-ses' ),
 				$this->get_mail_caller()
 			);
 
@@ -1590,12 +1616,11 @@ class WP_Offload_SES extends Plugin_Base {
 
 			$error_data['phpmailer_exception_code'] = PHPMailer::STOP_CRITICAL;
 
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP core hook for wp_mail() compatibility.
 			do_action(
-				'wp_mail_failed',
+				'wp_mail_failed', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP core hook for wp_mail() compatibility.
 				new WP_Error(
 					'wp_mail_failed',
-					__( 'You must provide at least one recipient email address.', 'wp-offload-ses' ),
+					__( 'You must provide at least one recipient email address.', 'wp-ses' ),
 					$error_data
 				)
 			);
@@ -1775,6 +1800,52 @@ class WP_Offload_SES extends Plugin_Base {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Check whether the current user may view or act on an email in the log.
+	 *
+	 * Subsite administrators can reach the Activity log once subsite settings
+	 * are enabled, but the log is shared by the whole network, so they are
+	 * limited to email sent from their own site. Super admins see everything.
+	 *
+	 * This is deliberately kept out of delete_email() and friends, as those
+	 * also run while sending, where there may be no current user at all.
+	 *
+	 * @param int $email_id The ID of the email.
+	 *
+	 * @return bool
+	 */
+	public function current_user_can_access_email( int $email_id ): bool {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+
+		$email = $this->get_email_log()->get_email( $email_id );
+
+		if ( ! $email ) {
+			return false;
+		}
+
+		if ( ! is_multisite() || is_super_admin() ) {
+			return true;
+		}
+
+		return $this->email_belongs_to_current_site( $email );
+	}
+
+	/**
+	 * Check whether an email was sent from the current site.
+	 *
+	 * An email with no subsite ID was logged before the site became a network,
+	 * so it cannot be attributed to any one subsite.
+	 *
+	 * @param array $email The email row from the log.
+	 *
+	 * @return bool
+	 */
+	public function email_belongs_to_current_site( array $email ): bool {
+		return isset( $email['subsite_id'] ) && (int) $email['subsite_id'] === get_current_blog_id();
 	}
 
 	/**

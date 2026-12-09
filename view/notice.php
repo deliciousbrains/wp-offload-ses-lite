@@ -20,7 +20,7 @@ $callback_args = ( isset( $callback_args ) ) ? $callback_args : array();
 <?php endif; ?>
 		<?php echo wp_kses_post( $message ); ?>
 		<?php if ( false !== $show_callback && is_callable( $show_callback ) ) : ?>
-			<a href="#" class="wposes-notice-toggle" data-hide="<?php esc_html_e( 'Hide', 'wp-offload-ses' ); ?>"><?php esc_html_e( 'Show', 'wp-offload-ses' ); ?></a>
+			<a href="#" class="wposes-notice-toggle" data-hide="<?php esc_html_e( 'Hide', 'wp-ses' ); ?>"><?php esc_html_e( 'Show', 'wp-ses' ); ?></a>
 		<?php endif; ?>
 <?php if ( $auto_p ) : ?>
 	</p>

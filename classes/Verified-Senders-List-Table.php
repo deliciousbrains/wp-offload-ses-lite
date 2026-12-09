@@ -57,10 +57,10 @@ class Verified_Senders_List_Table extends \WP_List_Table {
 	 */
 	public function get_columns() {
 		$columns = array(
-			'sender'  => __( 'Sender', 'wp-offload-ses' ),
-			'type'    => __( 'Type', 'wp-offload-ses' ),
-			'status'  => __( 'Status', 'wp-offload-ses' ),
-			'actions' => __( 'Actions', 'wp-offload-ses' ),
+			'sender'  => __( 'Sender', 'wp-ses' ),
+			'type'    => __( 'Type', 'wp-ses' ),
+			'status'  => __( 'Status', 'wp-ses' ),
+			'actions' => __( 'Actions', 'wp-ses' ),
 		);
 
 		return $columns;
@@ -129,19 +129,19 @@ class Verified_Senders_List_Table extends \WP_List_Table {
 	public function get_sender_actions( array $identity ): string {
 		$actions = '<a class="wposes-remove-sender" data-sender="' . $identity['IdentityName'] . '" href="#">' . __(
 				'Remove',
-				'wp-offload-ses'
+				'wp-ses'
 			) . '</a>';
 
 		if ( 'PENDING' === $identity['VerificationStatus'] ) {
 			if ( isset( $identity['VerificationTokens'] ) ) {
 				$actions = '<a class="wposes-view-dns" data-sender="' . $identity['IdentityName'] . '" data-tokens=\'' . wp_json_encode( $identity['VerificationTokens'] ) . '\' href="#">' . __(
 						'View DNS',
-						'wp-offload-ses'
+						'wp-ses'
 					) . '</a> | ' . $actions;
 			} else {
 				$actions = '<a class="wposes-resend-verification" data-sender="' . $identity['IdentityName'] . '" href="#">' . __(
 						'Resend Verification',
-						'wp-offload-ses'
+						'wp-ses'
 					) . '</a> | ' . $actions;
 			}
 		}
@@ -170,7 +170,7 @@ class Verified_Senders_List_Table extends \WP_List_Table {
 	 * Display the no items message
 	 */
 	public function no_items() {
-		esc_html_e( 'No verified senders found.', 'wp-offload-ses' );
+		esc_html_e( 'No verified senders found.', 'wp-ses' );
 	}
 
 	public function extra_tablenav( $which = 'bottom' ) {
@@ -179,7 +179,7 @@ class Verified_Senders_List_Table extends \WP_List_Table {
 		}
 		?>
 		<button id="wposes-add-new-verified-sender" class="button">
-			<?php esc_html_e( '+ Add New', 'wp-offload-ses' ); ?>
+			<?php esc_html_e( '+ Add New', 'wp-ses' ); ?>
 		</button>
 		<?php
 	}
@@ -320,7 +320,8 @@ class Verified_Senders_List_Table extends \WP_List_Table {
 
 		if ( isset( $total_items ) ) {
 			$response['total_items_i18n'] = sprintf(
-				_n( '1 item', '%s items', $total_items ),
+				/* translators: %s: the number of items. */
+				_n( '%s item', '%s items', $total_items, 'wp-ses' ),
 				number_format_i18n( $total_items )
 			);
 		}

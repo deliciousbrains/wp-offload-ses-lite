@@ -13,29 +13,29 @@ $url_args = array(
 	<a class="wposes-banner" href="<?php echo esc_url( $this->dbrains_url( '/wp-offload-ses/pricing/', $url_args ) ); ?>"></a>
 
 	<div class="wposes-upgrade-details">
-		<h1><?php esc_html_e( 'Upgrade', 'wp-offload-ses' ); ?></h1>
-		<h3><?php esc_html_e( 'Get a bundle of features with an upgrade to WP Offload SES', 'wp-offload-ses' ); ?></h3>
+		<h1><?php esc_html_e( 'Upgrade', 'wp-ses' ); ?></h1>
+		<h3><?php esc_html_e( 'Get a bundle of features with an upgrade to WP Offload SES', 'wp-ses' ); ?></h3>
 		<ul>
-			<li><?php esc_html_e( 'Email&nbsp;support', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Open and click&nbsp;reporting', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Auto-retry email sending&nbsp;failures', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Manually retry email sending&nbsp;failures', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Manually resend any sent&nbsp;emails', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Search for any&nbsp;email', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'View a specific&nbsp;email', 'wp-offload-ses' ); ?></li>
-			<li><?php esc_html_e( 'Analyze engagement for a specific&nbsp;email', 'wp-offload-ses' ); ?></li>
+			<li><?php esc_html_e( 'Email&nbsp;support', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Open and click&nbsp;reporting', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Auto-retry email sending&nbsp;failures', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Manually retry email sending&nbsp;failures', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Manually resend any sent&nbsp;emails', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Search for any&nbsp;email', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'View a specific&nbsp;email', 'wp-ses' ); ?></li>
+			<li><?php esc_html_e( 'Analyze engagement for a specific&nbsp;email', 'wp-ses' ); ?></li>
 		</ul>
 	</div>
 
 	<div class="wposes-discount subscribe block">
-		<h2 style="text-align:center; font-weight: normal;"><?php esc_html_e( 'Get 20% off your first year of&nbsp;WP Offload SES!', 'wp-offload-ses' ); ?></h2>
+		<h2 style="text-align:center; font-weight: normal;"><?php esc_html_e( 'Get 20% off your first year of&nbsp;WP Offload SES!', 'wp-ses' ); ?></h2>
 		<h3>
 			<a href="<?php echo esc_url( $this->dbrains_url( 'wp-offload-ses/pricing/', $url_args ) ); ?>" class="wposes-discount-btn">
-				<?php esc_html_e( 'Get The Discount', 'wp-offload-ses' ); ?>
+				<?php esc_html_e( 'Get The Discount', 'wp-ses' ); ?>
 			</a>
 		</h3>
 		<p class="wposes-discount-applied">
-			<?php esc_html_e( '* Discount applied automatically', 'wp-offload-ses' ); ?>
+			<?php esc_html_e( '* Discount applied automatically', 'wp-ses' ); ?>
 		</p>
 		<div class="wposes-testimonial">
 			<h3 class="wposes-handle">

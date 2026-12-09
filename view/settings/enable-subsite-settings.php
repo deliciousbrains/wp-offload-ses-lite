@@ -12,12 +12,12 @@ $args = $this->settings->get_setting_args( 'enable-subsite-settings' );
 	</td>
 	<td>
 		<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-		<h4><?php esc_html_e( 'Enable Subsite Settings', 'wp-offload-ses' ); ?></h4>
+		<h4><?php esc_html_e( 'Enable Subsite Settings', 'wp-ses' ); ?></h4>
 		<p>
-			<?php esc_html_e( 'Let subsites configure their own settings.', 'wp-offload-ses' ); ?>
+			<?php esc_html_e( 'Let subsites configure their own settings.', 'wp-ses' ); ?>
 			<a class="general-helper" href="#"></a>
 				<span class="helper-message bottom">
-					<?php esc_html_e( 'When enabled, subsites will be able to configure their own settings. If no settings are configured for a subsite, the subsite will use the network-level settings configured on this page.', 'wp-offload-ses' ); ?>
+					<?php esc_html_e( 'When enabled, subsites will be able to configure their own settings. If no settings are configured for a subsite, the subsite will use the network-level settings configured on this page.', 'wp-ses' ); ?>
 				</span>
 			</a>
 		</p>

@@ -9,8 +9,8 @@ use DeliciousBrains\WP_Offload_SES\Utils;
 <td colspan="2" style="padding: 10px 0">
 	<table width="100%" style="border: 1px solid #ccd0d4; border-collapse: collapse;">
 		<tr style="background-color: #f9f9f9;">
-			<th align="left" style="padding: 8px 10px;"><?php esc_html_e( 'Email', 'wp-offload-ses' ); ?></th>
-			<th align="right" style="padding: 8px 10px;"><?php echo esc_html( $this->is_pro() ? __( 'Actions', 'wp-offload-ses' ) : '' ); ?></th>
+			<th align="left" style="padding: 8px 10px;"><?php esc_html_e( 'Email', 'wp-ses' ); ?></th>
+			<th align="right" style="padding: 8px 10px;"><?php echo esc_html( $this->is_pro() ? __( 'Actions', 'wp-ses' ) : '' ); ?></th>
 		</tr>
 		<?php
 		foreach ( $failed_emails as $key => $email ) {
@@ -50,7 +50,7 @@ use DeliciousBrains\WP_Offload_SES\Utils;
 						$recipients = is_array( $recipients ) ? array_filter( $recipients ) : $recipients;
 
 						if ( empty( $recipients ) || ! $recipients ) {
-							$recipients = __( '(no recipients)', 'wp-offload-ses' );
+							$recipients = __( '(no recipients)', 'wp-ses' );
 						}
 
 						if ( is_array( $recipients ) ) {

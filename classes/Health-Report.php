@@ -301,10 +301,77 @@ class Health_Report {
 		$result = $this->wposes->get_ses_api()->send_email( $raw );
 
 		if ( is_wp_error( $result ) ) {
+			$this->add_failed_notice();
+
 			return false;
 		}
 
+		$notice_id = $this->get_failed_notice_id();
+
+		$this->wposes->get_notices()->remove_notice_by_id( $notice_id );
+
 		return true;
+	}
+
+	/**
+	 * Gets the ID of the notice shown when this report fails to send.
+	 *
+	 * Notices are stored network wide, so each site's report needs its own ID
+	 * for one site's notice not to block or clear another's.
+	 *
+	 * @return string
+	 */
+	public function get_failed_notice_id(): string {
+		if ( $this->is_network_report() ) {
+			return 'wposes_network_health_report_failed';
+		}
+
+		return 'wposes_health_report_failed_' . get_current_blog_id();
+	}
+
+	/**
+	 * Adds an admin notice that the report could not be sent.
+	 *
+	 * When sending is what has failed, the report cannot say so by email, so
+	 * the dashboard is the only place left to show it. The error from SES is
+	 * left out, as the SDK's exception text is too long and technical to read
+	 * in a notice. With WP_DEBUG on, it is still written to the debug log.
+	 *
+	 * On multisite, the network report and the main site's own report both
+	 * show their notices on the main site, so the message names the report.
+	 */
+	public function add_failed_notice() {
+		$url_method   = $this->is_subsite_report() ? 'self' : 'network';
+		$settings_url = $this->wposes->get_plugin_page_url( array( 'hash' => 'settings' ), $url_method );
+
+		$doc_url = $this->wposes->get_debugging_doc_url();
+		$doc_url = esc_url( $doc_url );
+
+		$notice_id = $this->get_failed_notice_id();
+
+		if ( $this->is_network_report() ) {
+			/* translators: 1: URL of the network settings, 2: URL of the doc on debugging failed emails. */
+			$text = __(
+				'<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report for the network could not be sent. <a href="%1$s">Check your network settings</a> or <a href="%2$s">check out our doc for debugging failed emails</a>.',
+				'wp-ses'
+			);
+		} elseif ( $this->is_subsite_report() ) {
+			/* translators: 1: URL of the site's settings, 2: URL of the doc on debugging failed emails. */
+			$text = __(
+				'<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report for this site could not be sent. <a href="%1$s">Check your settings</a> or <a href="%2$s">check out our doc for debugging failed emails</a>.',
+				'wp-ses'
+			);
+		} else {
+			/* translators: 1: URL of the plugin settings, 2: URL of the doc on debugging failed emails. */
+			$text = __(
+				'<strong>WP Offload SES &mdash; </strong> The Email Sending Health Report could not be sent. <a href="%1$s">Check your settings</a> or <a href="%2$s">check out our doc for debugging failed emails</a>.',
+				'wp-ses'
+			);
+		}
+
+		$message = sprintf( $text, $settings_url, $doc_url );
+
+		$this->wposes->add_sending_error_notice( $message, $notice_id );
 	}
 
 	/**
@@ -314,6 +381,10 @@ class Health_Report {
 	 */
 	public function should_send(): bool {
 		if ( ! $this->wposes->settings->get_setting( 'send-via-ses' ) || ! $this->is_enabled() ) {
+			return false;
+		}
+
+		if ( $this->only_send_with_failures() && 0 === $this->get_total_email_failures() ) {
 			return false;
 		}
 
@@ -327,9 +398,9 @@ class Health_Report {
 	 */
 	public function get_available_frequencies(): array {
 		return array(
-			'daily'   => __( 'Daily (upgrade required)', 'wp-offload-ses' ),
-			'weekly'  => __( 'Weekly', 'wp-offload-ses' ),
-			'monthly' => __( 'Monthly', 'wp-offload-ses' ),
+			'daily'   => __( 'Daily (upgrade required)', 'wp-ses' ),
+			'weekly'  => __( 'Weekly', 'wp-ses' ),
+			'monthly' => __( 'Monthly', 'wp-ses' ),
 		);
 	}
 
@@ -340,8 +411,8 @@ class Health_Report {
 	 */
 	public function get_available_recipients(): array {
 		return array(
-			'site-admins' => __( 'Site Admins', 'wp-offload-ses' ),
-			'custom'      => __( 'Custom (upgrade required)', 'wp-offload-ses' ),
+			'site-admins' => __( 'Site Admins', 'wp-ses' ),
+			'custom'      => __( 'Custom (upgrade required)', 'wp-ses' ),
 		);
 	}
 
@@ -353,16 +424,16 @@ class Health_Report {
 	public function get_reporting_period(): string {
 		$frequency = $this->get_frequency();
 		$text      = array(
-			'daily'   => __( 'day', 'wp-offload-ses' ),
-			'weekly'  => __( 'week', 'wp-offload-ses' ),
-			'monthly' => __( 'month', 'wp-offload-ses' ),
+			'daily'   => __( 'day', 'wp-ses' ),
+			'weekly'  => __( 'week', 'wp-ses' ),
+			'monthly' => __( 'month', 'wp-ses' ),
 		);
 
 		if ( isset( $text[ $frequency ] ) ) {
 			return $text[ $frequency ];
 		}
 
-		return __( 'reporting period', 'wp-offload-ses' );
+		return __( 'reporting period', 'wp-ses' );
 	}
 
 	/**
@@ -376,6 +447,19 @@ class Health_Report {
 		}
 
 		return $this->wposes->settings->get_setting( 'health-report-frequency', 'weekly' );
+	}
+
+	/**
+	 * Checks if the report should only be sent when there are failures.
+	 *
+	 * @return bool
+	 */
+	public function only_send_with_failures(): bool {
+		if ( $this->is_network_report() ) {
+			return (bool) $this->wposes->settings->get_network_setting( 'health-report-failures-only', false );
+		}
+
+		return (bool) $this->wposes->settings->get_setting( 'health-report-failures-only', false );
 	}
 
 	/**
@@ -459,7 +543,7 @@ class Health_Report {
 	 * @return string
 	 */
 	public function get_plugin_name(): string {
-		return __( 'WP Offload SES Lite', 'wp-offload-ses' );
+		return __( 'WP Offload SES Lite', 'wp-ses' );
 	}
 
 	/**
@@ -493,7 +577,7 @@ class Health_Report {
 		return sprintf(
 			'<a href="%1$s" style="float: right;">%2$s</a>',
 			esc_url( $this->wposes->get_plugin_page_url( $args, $method ) ),
-			esc_html( __( 'View Full Report', 'wp-offload-ses' ) )
+			esc_html( __( 'View Full Report', 'wp-ses' ) )
 		);
 	}
 
@@ -515,14 +599,16 @@ class Health_Report {
 
 		if ( 0 === $number_of_failures ) {
 			return sprintf(
-				__( '[WP Offload SES] %1$s email sending health for %2$s', 'wp-offload-ses' ),
+				/* translators: 1: report date range, 2: site domain. */
+				__( '[WP Offload SES] %1$s email sending health for %2$s', 'wp-ses' ),
 				$this->get_report_date_range(),
 				$domain
 			);
 		}
 
 		return sprintf(
-			__( '[WP Offload SES] %1$s email sending health for %2$s - Failures: %3$d', 'wp-offload-ses' ),
+			/* translators: 1: report date range, 2: site domain, 3: number of failed emails. */
+			__( '[WP Offload SES] %1$s email sending health for %2$s - Failures: %3$d', 'wp-ses' ),
 			$this->get_report_date_range(),
 			$domain,
 			$number_of_failures
@@ -547,7 +633,8 @@ class Health_Report {
 		}
 
 		return sprintf(
-			__( '%1$s through %2$s', 'wp-offload-ses' ),
+			/* translators: 1: start date, 2: end date. */
+			__( '%1$s through %2$s', 'wp-ses' ),
 			$start->format( $format ),
 			$end->format( $format )
 		);
@@ -626,7 +713,7 @@ class Health_Report {
 				$upgrade_link = sprintf(
 					'<a href="%1$s">%2$s</a>',
 					esc_url( $upgrade_url ),
-					__( 'Upgrade', 'wp-offload-ses' )
+					__( 'Upgrade', 'wp-ses' )
 				);
 
 				$value['open_count']  = $upgrade_link;

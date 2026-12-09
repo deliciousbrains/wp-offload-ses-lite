@@ -3,15 +3,15 @@
 Plugin Name: WP Offload SES Lite
 Description: Automatically send WordPress mail through Amazon SES (Simple Email Service).
 Author: Delicious Brains
-Version: 1.8.3
+Version: 1.9.0
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Author URI: https://deliciousbrains.com/
 Plugin URI: https://deliciousbrains.com/
 Update URI: false
 Network: True
-Text Domain: wp-offload-ses
+Text Domain: wp-ses
 Domain Path: /languages/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -43,7 +43,7 @@ if ( defined( 'WPOSES_FILE' ) ) {
 }
 
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- wposes is the plugin's established prefix.
-$GLOBALS['wposes_meta']['wp-ses']['version'] = '1.8.3';
+$GLOBALS['wposes_meta']['wp-ses']['version'] = '1.9.0';
 
 if ( ! defined( 'WPOSESLITE_FILE' ) ) {
 	// Defines the path to the main plugin file.

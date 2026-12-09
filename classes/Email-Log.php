@@ -239,15 +239,15 @@ class Email_Log {
 	 */
 	public static function get_log_durations() {
 		$default_durations = array(
-			'1'   => __( 'After 1 day', 'wp-offload-ses' ),
-			'3'   => __( 'After 3 days', 'wp-offload-ses' ),
-			'7'   => __( 'After 7 days', 'wp-offload-ses' ),
-			'30'  => __( 'After 30 days', 'wp-offload-ses' ),
-			'60'  => __( 'After 60 days', 'wp-offload-ses' ),
-			'90'  => __( 'After 90 days', 'wp-offload-ses' ),
-			'180' => __( 'After 6 months', 'wp-offload-ses' ),
-			'365' => __( 'After 1 year', 'wp-offload-ses' ),
-			'730' => __( 'After 2 years', 'wp-offload-ses' ),
+			'1'   => __( 'After 1 day', 'wp-ses' ),
+			'3'   => __( 'After 3 days', 'wp-ses' ),
+			'7'   => __( 'After 7 days', 'wp-ses' ),
+			'30'  => __( 'After 30 days', 'wp-ses' ),
+			'60'  => __( 'After 60 days', 'wp-ses' ),
+			'90'  => __( 'After 90 days', 'wp-ses' ),
+			'180' => __( 'After 6 months', 'wp-ses' ),
+			'365' => __( 'After 1 year', 'wp-ses' ),
+			'730' => __( 'After 2 years', 'wp-ses' ),
 		);
 
 		$log_durations = apply_filters( 'wposes_log_durations', $default_durations );
@@ -380,7 +380,7 @@ class Email_Log {
 		if ( '_' === $email_status ) {
 			return new WP_Error(
 				'purge-logs-no-option',
-				__( 'Please select an option.', 'wp-offload-ses' )
+				__( 'Please select an option.', 'wp-ses' )
 			);
 		}
 
@@ -388,7 +388,8 @@ class Email_Log {
 			return new WP_Error(
 				'purge-logs-invalid-option',
 				sprintf(
-					__( 'Invalid option "%s" supplied.', 'wp-offload-ses' ),
+					/* translators: %s: the email status option that was supplied. */
+					__( 'Invalid option "%s" supplied.', 'wp-ses' ),
 					$email_status
 				)
 			);

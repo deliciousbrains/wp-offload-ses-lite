@@ -206,18 +206,19 @@ class Queue_Status {
 	public function add_cron_error_notice() {
 		$message = __(
 			'<strong>WP Offload SES</strong> &mdash; WP Cron does not appear to be working correctly.',
-			'wp-offload-ses'
+			'wp-ses'
 		);
 		$count   = $this->get_total_jobs();
 
 		if ( 0 !== $count ) {
 			$message .= ' ';
 			$message .= sprintf(
+				/* translators: %d: the number of emails in the queue. */
 				_n(
 					'There is currently %d email in the queue that may not be sent until this is resolved.',
 					'There are currently %d emails in the queue that may not be sent until this is resolved.',
 					$count,
-					'wp-offload-ses'
+					'wp-ses'
 				),
 				$count
 			);
@@ -225,7 +226,8 @@ class Queue_Status {
 
 		$message .= ' ';
 		$message .= sprintf(
-			__( 'Please see our <a href="%s">cron setup doc</a> for more details.', 'wp-offload-ses' ),
+			/* translators: %s: URL of the cron setup doc. */
+			__( 'Please see our <a href="%s">cron setup doc</a> for more details.', 'wp-ses' ),
 			$this->wp_offload_ses->dbrains_url(
 				'/wp-offload-ses/doc/cron-setup/',
 				array(
@@ -270,11 +272,12 @@ class Queue_Status {
 		$url     = Utils::reduce_url( get_option( 'siteurl' ) );
 		$url     = str_replace( '//', '', $url );
 		$to      = get_site_option( 'admin_email' );
-		$subject = __( 'WP Offload SES - Cron not running', 'wp-offload-ses' );
-		$message = __( 'Hi,', 'wp-offload-ses' );
+		$subject = __( 'WP Offload SES - Cron not running', 'wp-ses' );
+		$message = __( 'Hi,', 'wp-ses' );
 		$message .= '<br><br>';
 		$message .= sprintf(
-			__( 'You\'re receiving this email because WP Cron doesn\'t appear to be running on %s.', 'wp-offload-ses' ),
+			/* translators: %s: site URL. */
+			__( 'You\'re receiving this email because WP Cron doesn\'t appear to be running on %s.', 'wp-ses' ),
 			$url
 		);
 
@@ -283,11 +286,12 @@ class Queue_Status {
 		if ( 0 !== $count ) {
 			$message .= ' ';
 			$message .= sprintf(
+				/* translators: %d: the number of emails in the queue. */
 				_n(
 					'There is currently %d email in the queue that may not be sent until this is resolved.',
 					'There are currently %d emails in the queue that may not be sent until this is resolved.',
 					$count,
-					'wp-offload-ses'
+					'wp-ses'
 				),
 				$count
 			);
@@ -295,7 +299,8 @@ class Queue_Status {
 
 		$message .= '<br><br>';
 		$message .= sprintf(
-			__( 'Please see our <a href="%s">cron setup doc</a> for more details.', 'wp-offload-ses' ),
+			/* translators: %s: URL of the cron setup doc. */
+			__( 'Please see our <a href="%s">cron setup doc</a> for more details.', 'wp-ses' ),
 			$this->wp_offload_ses->dbrains_url(
 				'/wp-offload-ses/doc/cron-setup/',
 				array(
@@ -313,7 +318,7 @@ class Queue_Status {
 			// Log the error and move on...
 			new Error(
 				Error::$send_cron_email,
-				__( 'There was an error trying to send the cron alert.', 'wp-offload-ses' )
+				__( 'There was an error trying to send the cron alert.', 'wp-ses' )
 			);
 		}
 

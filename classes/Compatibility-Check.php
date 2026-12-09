@@ -171,8 +171,9 @@ class Compatibility_Check {
 
 		$plugin_basename = $this->get_plugin_basename();
 		$deactivate_url  = $this->get_plugin_action_url( 'deactivate', $plugin_basename );
-		$deactivate_link = sprintf( '<a style="text-decoration:none;" href="%s">%s</a>', $deactivate_url, __( 'deactivate' ) );
-		$hide_notice_msg = '<br><em>' . sprintf( __( 'You can %1$s the %2$s plugin to get rid of this notice.' ), $deactivate_link, $this->plugin_name ) . '</em>';
+		$deactivate_link = sprintf( '<a style="text-decoration:none;" href="%s">%s</a>', $deactivate_url, __( 'deactivate', 'wp-ses' ) );
+		/* translators: 1: link to deactivate the plugin, 2: plugin name. */
+		$hide_notice_msg = '<br><em>' . sprintf( __( 'You can %1$s the %2$s plugin to get rid of this notice.', 'wp-ses' ), $deactivate_link, $this->plugin_name ) . '</em>';
 
 		// Check basic requirements for AWS SDK.
 		$sdk_errors = $this->get_sdk_requirements_errors();
@@ -386,25 +387,25 @@ class Compatibility_Check {
 		$errors = array();
 
 		if ( version_compare( PHP_VERSION, '8.1', '<' ) ) {
-			$errors[] = __( 'a PHP version less than 8.1', 'wp-offload-ses' );
+			$errors[] = __( 'a PHP version less than 8.1', 'wp-ses' );
 		}
 
 		if ( ! class_exists( '\SimpleXMLElement' ) ) {
-			$errors[] = __( 'no SimpleXML PHP module', 'wp-offload-ses' );
+			$errors[] = __( 'no SimpleXML PHP module', 'wp-ses' );
 		}
 
 		if ( ! class_exists( '\XMLWriter' ) ) {
-			$errors[] = __( 'no XMLWriter PHP module', 'wp-offload-ses' );
+			$errors[] = __( 'no XMLWriter PHP module', 'wp-ses' );
 		}
 
 		if ( ! function_exists( 'curl_version' ) ) {
-			$errors[] = __( 'no PHP cURL library activated', 'wp-offload-ses' );
+			$errors[] = __( 'no PHP cURL library activated', 'wp-ses' );
 
 			return $errors;
 		}
 
 		if ( ! ( $curl = curl_version() ) || empty( $curl['version'] ) || empty( $curl['features'] ) || version_compare( $curl['version'], '7.16.2', '<' ) ) {
-			$errors[] = __( 'a cURL version less than 7.16.2', 'wp-offload-ses' );
+			$errors[] = __( 'a cURL version less than 7.16.2', 'wp-ses' );
 		}
 
 		if ( ! empty( $curl['features'] ) ) {
@@ -419,12 +420,12 @@ class Compatibility_Check {
 			}
 
 			if ( $curl_errors ) {
-				$errors[] = __( 'cURL compiled without', 'wp-offload-ses' ) . ' ' . implode( ' or ', $curl_errors ); // xss ok
+				$errors[] = __( 'cURL compiled without', 'wp-ses' ) . ' ' . implode( ' or ', $curl_errors ); // xss ok
 			}
 		}
 
 		if ( ! function_exists( 'curl_multi_exec' ) ) {
-			$errors[] = __( 'the function curl_multi_exec disabled', 'wp-offload-ses' );
+			$errors[] = __( 'the function curl_multi_exec disabled', 'wp-ses' );
 		}
 
 		return $errors;
@@ -442,7 +443,7 @@ class Compatibility_Check {
 			return '';
 		}
 
-		$msg = __( 'The official Amazon&nbsp;Web&nbsp;Services SDK requires PHP 8.1+ with SimpleXML and XMLWriter modules, and cURL 7.16.2+ compiled with OpenSSL and zlib. Your server currently has', 'wp-offload-ses' );
+		$msg = __( 'The official Amazon&nbsp;Web&nbsp;Services SDK requires PHP 8.1+ with SimpleXML and XMLWriter modules, and cURL 7.16.2+ compiled with OpenSSL and zlib. Your server currently has', 'wp-ses' );
 
 		if ( count( $errors ) > 1 ) {
 			$last_one = ' and ' . array_pop( $errors );

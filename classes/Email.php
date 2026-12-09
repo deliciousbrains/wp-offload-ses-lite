@@ -102,7 +102,9 @@ class Email {
 		if ( file_exists( ABSPATH . WPINC . '/PHPMailer/PHPMailer.php' ) ) {
 			require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
 			require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
-			$PHPMailer = new \PHPMailer\PHPMailer\PHPMailer();
+
+			$class     = $this->get_PHPMailer_class();
+			$PHPMailer = new $class();
 
 			// Validate addresses with is_email() as core's wp_mail() does, so that
 			// WP Offload SES accepts exactly what WordPress accepts. Also prevents
@@ -116,6 +118,35 @@ class Email {
 		}
 
 		return $PHPMailer;
+	}
+
+	/**
+	 * Gets the PHPMailer class to build the email with.
+	 *
+	 * Hosts can put a PHPMailer subclass in the $phpmailer global, as core's
+	 * wp_mail() uses it. A new instance of that class is built rather than
+	 * reusing the global, so recipients and attachments never carry over
+	 * between emails sent in the same request.
+	 *
+	 * @return string
+	 */
+	private function get_PHPMailer_class() {
+		global $phpmailer;
+
+		$default = \PHPMailer\PHPMailer\PHPMailer::class;
+
+		if ( ! $phpmailer instanceof $default ) {
+			return $default;
+		}
+
+		// A subclass that cannot be built without arguments is left alone.
+		$constructor = ( new \ReflectionClass( $phpmailer ) )->getConstructor();
+
+		if ( null !== $constructor && ( ! $constructor->isPublic() || $constructor->getNumberOfRequiredParameters() > 0 ) ) {
+			return $default;
+		}
+
+		return get_class( $phpmailer );
 	}
 
 	/**
@@ -477,9 +508,8 @@ class Email {
 			 *
 			 * @return array
 			 */
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP core hook for wp_mail() compatibility.
 			$embed_args = apply_filters(
-				'wp_mail_embed_args',
+				'wp_mail_embed_args', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP core hook for wp_mail() compatibility.
 				array(
 					'path'        => $path,
 					'cid'         => (string) $cid,
@@ -506,7 +536,7 @@ class Email {
 			if ( ! $added ) {
 				$this->embed_error = sprintf(
 					/* translators: %s: the Content-ID of the inline image. */
-					__( 'The inline image "%s" could not be embedded.', 'wp-offload-ses' ),
+					__( 'The inline image "%s" could not be embedded.', 'wp-ses' ),
 					$embed_args['cid']
 				);
 
@@ -643,10 +673,79 @@ class Email {
 		}
 
 		if ( '' === $error ) {
-			$error = __( 'The email could not be built.', 'wp-offload-ses' );
+			$error = __( 'The email could not be built.', 'wp-ses' );
 		}
 
 		return new \Exception( $error );
+	}
+
+	/**
+	 * Hide password reset links from anyone but a super admin.
+	 *
+	 * Anyone can request a reset for any user from a login page, and on a
+	 * network that email is logged against whichever site it was requested
+	 * from. Without this, a subsite administrator could request a reset for a
+	 * super admin and read the working link in their own Activity log.
+	 *
+	 * @param string $body The email body.
+	 *
+	 * @return string
+	 */
+	private function redact_password_reset_links( $body ) {
+		if ( ! is_string( $body ) || is_super_admin() ) {
+			return $body;
+		}
+
+		$placeholder = __( '[password reset link hidden]', 'wp-ses' );
+
+		// In HTML email the whole link is replaced, text and all. Swapping out
+		// only the URL would leave a link that goes nowhere.
+		$unlinked = preg_replace_callback(
+			'#<a\b[^>]*\bhref\s*=\s*(["\'])(.*?)\1[^>]*>.*?</a>#is',
+			function ( $matches ) use ( $placeholder ) {
+				return self::is_password_reset_url( $matches[2] ) ? $placeholder : $matches[0];
+			},
+			$body
+		);
+
+		if ( null !== $unlinked ) {
+			$body = $unlinked;
+		}
+
+		// Plain text email carries the bare URL.
+		$redacted = preg_replace_callback(
+			'#https?://[^\s"\'<>]+#i',
+			function ( $matches ) use ( $placeholder ) {
+				return self::is_password_reset_url( $matches[0] ) ? $placeholder : $matches[0];
+			},
+			$body
+		);
+
+		return null === $redacted ? $body : $redacted;
+	}
+
+	/**
+	 * Check whether a URL is a WordPress password reset link.
+	 *
+	 * Core has changed the order of the query arguments over the years, so they
+	 * are parsed rather than matched as a string. HTML bodies encode the
+	 * ampersands, so entities are decoded first.
+	 *
+	 * @param string $url The URL to check.
+	 *
+	 * @return bool
+	 */
+	public static function is_password_reset_url( $url ) {
+		$url = html_entity_decode( $url );
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+
+		if ( empty( $query ) ) {
+			return false;
+		}
+
+		parse_str( $query, $args );
+
+		return isset( $args['action'], $args['key'] ) && 'rp' === $args['action'];
 	}
 
 	/**
@@ -774,7 +873,7 @@ class Email {
 		$actions     = $wp_offload_ses->get_email_action_links( $email_data['id'], $email_data['status'] );
 		unset( $actions['view'] );
 
-		$body = $this->mail->Body;
+		$body = $this->redact_password_reset_links( $this->mail->Body );
 
 		if ( 'text/html' === $this->mail->ContentType && ! empty( $email_data['id'] ) ) {
 			$body = $this->link_embeds_to_stored_files( $body, $email_data['id'] );
@@ -788,12 +887,14 @@ class Email {
 		}
 
 		if ( isset( $email_data['status_i18n'] ) ) {
-			$status = sprintf( __( 'Status: %s', 'wp-offload-ses' ), $email_data['status_i18n'] );
+			/* translators: %s: the email status. */
+			$status = sprintf( __( 'Status: %s', 'wp-ses' ), $email_data['status_i18n'] );
 		}
 
 		if ( isset( $email_data['sent'] ) && $email_data['sent'] ) {
 			$formatted = Utils::get_date_and_time( $email_data['sent'] );
-			$sent      = sprintf( __( 'Sent: %1$s at %2$s', 'wp-offload-ses' ), $formatted['date'], $formatted['time'] );
+			/* translators: 1: date the email was sent, 2: time the email was sent. */
+			$sent      = sprintf( __( 'Sent: %1$s at %2$s', 'wp-ses' ), $formatted['date'], $formatted['time'] );
 		}
 
 		if ( isset( $email_data['open_count'] ) && (int) $email_data['open_count'] ) {
@@ -801,7 +902,8 @@ class Email {
 
 			if ( $formatted ) {
 				$opens = sprintf(
-					__( 'Opens: %1$d (Last Opened %2$s at %3$s)', 'wp-offload-ses' ),
+					/* translators: 1: number of opens, 2: date of the last open, 3: time of the last open. */
+					__( 'Opens: %1$d (Last Opened %2$s at %3$s)', 'wp-ses' ),
 					$email_data['open_count'],
 					$formatted['date'],
 					$formatted['time']
@@ -814,7 +916,8 @@ class Email {
 
 			if ( $formatted ) {
 				$clicks = sprintf(
-					__( 'Clicks: %1$d (Last Clicked %2$s at %3$s)', 'wp-offload-ses' ),
+					/* translators: 1: number of clicks, 2: date of the last click, 3: time of the last click. */
+					__( 'Clicks: %1$d (Last Clicked %2$s at %3$s)', 'wp-ses' ),
 					$email_data['click_count'],
 					$formatted['date'],
 					$formatted['time']
@@ -824,13 +927,15 @@ class Email {
 
 		$attachment_links = $wp_offload_ses->get_attachments()->get_attachment_links( $email_data['id'] );
 		if ( ! empty( $attachment_links ) ) {
-			$attachments = '<hr />' . esc_html( _n( 'Attachment: ', 'Attachments: ', count( $attachment_links ), 'wp-offload-ses' ) ) . implode( ', ', $attachment_links );
+			$attachments = '<hr />' . esc_html( _n( 'Attachment: ', 'Attachments: ', count( $attachment_links ), 'wp-ses' ) ) . implode( ', ', $attachment_links );
 		}
 		?>
 		<div id="wposes-email-wrap">
 			<h3 id="wposes-email-subject"><?php echo esc_html( $this->mail->Subject ); ?></h3>
-			<span id="wposes-email-from"><?php echo esc_html( sprintf( __( 'From: %1$s <%2$s>', 'wp-offload-ses' ), $this->mail->FromName, $this->mail->From ) ); ?></span>
-			<span id="wposes-email-to"><?php echo esc_html( sprintf( __( 'To: %s', 'wp-offload-ses' ), $to ) ); ?></span>
+			<?php /* translators: 1: sender name, 2: sender email address. */ ?>
+			<span id="wposes-email-from"><?php echo esc_html( sprintf( __( 'From: %1$s <%2$s>', 'wp-ses' ), $this->mail->FromName, $this->mail->From ) ); ?></span>
+			<?php /* translators: %s: the recipient email addresses. */ ?>
+			<span id="wposes-email-to"><?php echo esc_html( sprintf( __( 'To: %s', 'wp-ses' ), $to ) ); ?></span>
 			<span id="wposes-email-sent"><?php echo esc_html( $sent ); ?></span>
 
 			<div id="wposes-email-content"><?php echo wp_kses_post( $body ); ?></div>

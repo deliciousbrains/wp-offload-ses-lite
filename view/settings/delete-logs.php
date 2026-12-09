@@ -11,7 +11,7 @@ $args['value']   = (int) $this->get_email_log()->get_log_duration();
 
 	<tr class="<?php echo esc_attr( $args['tr_class'] ); ?>">
 		<td>
-			<h4><?php esc_html_e( 'Delete Logs', 'wp-offload-ses' ); ?></h4>
+			<h4><?php esc_html_e( 'Delete Logs', 'wp-ses' ); ?></h4>
 		</td>
 		<td>
 			<?php echo wp_kses_post( $args['setting_msg'] ); ?>
@@ -19,12 +19,12 @@ $args['value']   = (int) $this->get_email_log()->get_log_duration();
 				<?php $this->render_view( 'elements/select', $args ); ?>
 			</div>
 			<p>
-				<?php esc_html_e( 'Logs are stored to track email open and click counts.', 'wp-offload-ses' ); ?>
+				<?php esc_html_e( 'Logs are stored to track email open and click counts.', 'wp-ses' ); ?>
 				<a class="general-helper" href="#"></a>
 				<span class="helper-message bottom">
 					<?php esc_html_e(
 						'Logs are automatically stored in this server\'s database to help you keep track of what your site sends through Amazon SES. Select how long you want to keep logs on the server.',
-						'wp-offload-ses'
+						'wp-ses'
 					); ?>
 				</span>
 			</p>
@@ -38,11 +38,11 @@ $args['value']   = (int) $this->get_email_log()->get_log_duration();
 		</td>
 		<td>
 			<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-			<h4><?php esc_html_e( 'Instantly Remove Successfully Sent Emails From The Log', 'wp-offload-ses' ); ?></h4>
+			<h4><?php esc_html_e( 'Instantly Remove Successfully Sent Emails From The Log', 'wp-ses' ); ?></h4>
 			<p>
 				<?php esc_html_e(
 					'As soon as an email is successfully sent, delete it from the log. Opens and clicks will not be tracked for emails deleted from the log.',
-					'wp-offload-ses'
+					'wp-ses'
 				); ?>
 			</p>
 		</td>
@@ -59,11 +59,11 @@ if ( $this->is_pro() ) {
 		</td>
 		<td>
 			<?php echo wp_kses_post( $args['setting_msg'] ); ?>
-			<h4><?php esc_html_e( 'Remove Successfully Re-sent Failed Emails From The Log', 'wp-offload-ses' ); ?></h4>
+			<h4><?php esc_html_e( 'Remove Successfully Re-sent Failed Emails From The Log', 'wp-ses' ); ?></h4>
 			<p>
 				<?php esc_html_e(
 					'As soon as a failed email is successfully re-sent, delete it from the log.',
-					'wp-offload-ses'
+					'wp-ses'
 				); ?>
 			</p>
 		</td>

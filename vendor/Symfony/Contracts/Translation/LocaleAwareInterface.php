@@ -10,6 +10,9 @@
  */
 namespace DeliciousBrains\WP_Offload_SES\Symfony\Contracts\Translation;
 
+/**
+ * Gets and sets the current locale.
+ */
 interface LocaleAwareInterface
 {
     /**

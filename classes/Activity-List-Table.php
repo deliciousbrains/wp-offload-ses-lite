@@ -80,10 +80,10 @@ class Activity_List_Table extends \WP_List_Table {
 	public function get_columns() {
 		$columns = array(
 			'cb'        => '<input type="checkbox" />',
-			'date'      => __( 'Date', 'wp-offload-ses' ),
-			'subject'   => __( 'Subject', 'wp-offload-ses' ),
-			'recipient' => __( 'Recipient', 'wp-offload-ses' ),
-			'status'    => __( 'Status', 'wp-offload-ses' ),
+			'date'      => __( 'Date', 'wp-ses' ),
+			'subject'   => __( 'Subject', 'wp-ses' ),
+			'recipient' => __( 'Recipient', 'wp-ses' ),
+			'status'    => __( 'Status', 'wp-ses' ),
 		);
 
 		return $columns;
@@ -350,7 +350,7 @@ class Activity_List_Table extends \WP_List_Table {
 	 * Display the no items message
 	 */
 	public function no_items() {
-		esc_html_e( 'No emails found. Check back later!', 'wp-offload-ses' );
+		esc_html_e( 'No emails found. Check back later!', 'wp-ses' );
 	}
 
 	/**
@@ -360,9 +360,9 @@ class Activity_List_Table extends \WP_List_Table {
 	 */
 	public function get_bulk_actions() {
 		return array(
-			'resend' => __( 'Send', 'wp-offload-ses' ),
-			'cancel' => __( 'Cancel', 'wp-offload-ses' ),
-			'delete' => __( 'Delete Permanently', 'wp-offload-ses' ),
+			'resend' => __( 'Send', 'wp-ses' ),
+			'cancel' => __( 'Cancel', 'wp-ses' ),
+			'delete' => __( 'Delete Permanently', 'wp-ses' ),
 		);
 	}
 
@@ -393,26 +393,31 @@ class Activity_List_Table extends \WP_List_Table {
 			return false;
 		}
 
-		$views['all'] = wp_kses( sprintf( __( 'All %s', 'wp-offload-ses' ), '<span class="count">(' . $total . ')</span>' ), array( 'span' => array( 'class' => array() ) ) );
+		/* translators: %s: the total number of emails. */
+		$views['all'] = wp_kses( sprintf( __( 'All %s', 'wp-ses' ), '<span class="count">(' . $total . ')</span>' ), array( 'span' => array( 'class' => array() ) ) );
 
 		foreach ( $results as $row ) {
 			$status = $row['email_status'];
 			$count  = '<span class="count">(' . $row['num_emails'] . ')</span>';
 
 			if ( 'sent' === $status ) {
-				$views['sent'] = wp_kses( sprintf( __( 'Sent %s', 'wp-offload-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
+				/* translators: %s: the number of sent emails. */
+				$views['sent'] = wp_kses( sprintf( __( 'Sent %s', 'wp-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
 			}
 
 			if ( 'failed' === $status ) {
-				$views['failed'] = wp_kses( sprintf( __( 'Failed %s', 'wp-offload-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
+				/* translators: %s: the number of failed emails. */
+				$views['failed'] = wp_kses( sprintf( __( 'Failed %s', 'wp-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
 			}
 
 			if ( 'queued' === $status ) {
-				$views['queued'] = wp_kses( sprintf( __( 'Queued %s', 'wp-offload-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
+				/* translators: %s: the number of queued emails. */
+				$views['queued'] = wp_kses( sprintf( __( 'Queued %s', 'wp-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
 			}
 
 			if ( 'cancelled' === $status ) {
-				$views['cancelled'] = wp_kses( sprintf( __( 'Cancelled %s', 'wp-offload-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
+				/* translators: %s: the number of cancelled emails. */
+				$views['cancelled'] = wp_kses( sprintf( __( 'Cancelled %s', 'wp-ses' ), $count ), array( 'span' => array( 'class' => array() ) ) );
 			}
 		}
 
@@ -530,7 +535,7 @@ class Activity_List_Table extends \WP_List_Table {
 		}
 
 		foreach ( $emails as $email ) {
-			if ( ! $wp_offload_ses->$method( $email ) ) {
+			if ( ! $wp_offload_ses->current_user_can_access_email( $email ) || ! $wp_offload_ses->$method( $email ) ) {
 				$errors++;
 				continue;
 			}
@@ -604,9 +609,9 @@ class Activity_List_Table extends \WP_List_Table {
 		?>
 		<div id="wposes-activity-actions" class="alignright actions">
 			<?php $this->email_months_dropdown(); ?>
-			<input id="wposes-subject-search" type="text" name="subject" placeholder="<?php esc_attr_e( 'All Subjects', 'wp-offload-ses' ); ?>"/>
-			<input id="wposes-recipient-search" type="text" name="recipient" placeholder="<?php esc_attr_e( 'All Recipients', 'wp-offload-ses' ); ?>"/>
-			<input type="submit" id="wposes-filter-btn" name="filter_action" class="button action" value="<?php esc_attr_e( 'Filter', 'wp-offload-ses' ); ?>"/>
+			<input id="wposes-subject-search" type="text" name="subject" placeholder="<?php esc_attr_e( 'All Subjects', 'wp-ses' ); ?>"/>
+			<input id="wposes-recipient-search" type="text" name="recipient" placeholder="<?php esc_attr_e( 'All Recipients', 'wp-ses' ); ?>"/>
+			<input type="submit" id="wposes-filter-btn" name="filter_action" class="button action" value="<?php esc_attr_e( 'Filter', 'wp-ses' ); ?>"/>
 		</div>
 		<?php
 	}
@@ -626,7 +631,7 @@ class Activity_List_Table extends \WP_List_Table {
 		$m      = isset( $_GET['m'] ) ? (int) $_GET['m'] : 0;
 		?>
 		<select name="m" id="wposes-filter-by-date">
-			<option <?php selected( $m, 0 ); ?> value="0"><?php esc_html_e( 'All dates', 'wp-offload-ses' ); ?></option>
+			<option <?php selected( $m, 0 ); ?> value="0"><?php esc_html_e( 'All dates', 'wp-ses' ); ?></option>
 			<?php
 			foreach ( $months as $arc_row ) {
 				if ( 0 === $arc_row->year ) {
@@ -640,7 +645,8 @@ class Activity_List_Table extends \WP_List_Table {
 					"<option %s value='%s'>%s</option>\n",
 					selected( $m, $year . $month, false ),
 					esc_attr( $arc_row->year . $month ),
-					esc_html( sprintf( __( '%1$s %2$d' ), $wp_locale->get_month( $month ), $year ) )
+					/* translators: 1: month name, 2: four-digit year. */
+					esc_html( sprintf( __( '%1$s %2$d', 'wp-ses' ), $wp_locale->get_month( $month ), $year ) )
 				);
 			}
 			?>
@@ -692,7 +698,8 @@ class Activity_List_Table extends \WP_List_Table {
 		$response['views']                = $views;
 
 		if ( isset( $total_items ) ) {
-			$response['total_items_i18n'] = esc_html( sprintf( _n( '1 item', '%s items', $total_items ), number_format_i18n( $total_items ) ) );
+			/* translators: %s: the number of items. */
+			$response['total_items_i18n'] = esc_html( sprintf( _n( '%s item', '%s items', $total_items, 'wp-ses' ), number_format_i18n( $total_items ) ) );
 		}
 
 		if ( isset( $total_pages ) ) {

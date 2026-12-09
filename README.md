@@ -3,9 +3,9 @@
 **Contributors:** wpengine, deliciousbrains, callumbw95, ianmjones, eriktorsner, kevinwhoffman, mattshaw, bradt, SylvainDeaure \
 **Tags:** amazon ses,smtp,email delivery,gmail smtp,newsletter \
 **Requires at least:** 5.9 \
-**Tested up to:** 7.1 \
+**Tested up to:** 7.2 \
 **Requires PHP:** 8.1 \
-**Stable tag:** 1.8.3 \
+**Stable tag:** 1.9.0 \
 **License:** GPLv2
 
 Fix your email delivery problems by sending your WordPress emails through Amazon SES's powerful email sending infrastructure.
@@ -178,6 +178,21 @@ Yes, WP Offload SES should be compatible with any plugin that uses the standard 
 Please double check the credentials match up with the credentials you received when creating your IAM user, and that your IAM user has the `AmazonSESFullAccess` permission.
 
 ## Changelog
+
+### 1.9.0 - 2026-12-09
+
+* Security: Subsite administrators can no longer delete another site's emails by changing the email ID in a request
+* New: An admin notice now shows when the Email Sending Health Report fails to send
+* New: Emails are built with the PHPMailer subclass a host provides in the `$phpmailer` global, so attachments on hosts such as WordPress VIP are no longer dropped
+* New: The Email Sending Health Report can be set to only send when there are failures
+* Improvement: The settings page no longer loads a stylesheet from code.jquery.com
+* Improvement: WordPress 7.2 compatible
+* Improvement: PHP and JS dependencies have been updated
+* Bug fix: Some notices and error messages can now be translated
+* Bug fix: Translations from translate.wordpress.org now load
+* Bug fix: New releases are now offered on the Plugins screen the next time WordPress checks for updates
+* Bug fix: Automatic background updates and WP-CLI now pick up new releases
+* Bug fix: The Plugins screen no longer checks WordPress.org for updates on every load while an update is available
 
 ### 1.8.3 - 2026-10-19
 

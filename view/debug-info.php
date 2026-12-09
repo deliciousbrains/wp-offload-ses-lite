@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="debug support-section">
-	<h3><?php esc_html_e( 'Diagnostic Info', 'wp-offload-ses' ); ?></h3>
+	<h3><?php esc_html_e( 'Diagnostic Info', 'wp-ses' ); ?></h3>
 	<textarea class="debug-log-textarea" autocomplete="off" readonly></textarea>
 	<?php
 	$args = array(
@@ -15,5 +15,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	);
 	$url = $this->get_plugin_page_url( $args, 'self', false );
 	?>
-	<a href="<?php echo esc_url( $url ); ?>" class="button"><?php echo esc_html_x( 'Download', 'Download to your computer', 'wp-offload-ses' ); ?></a>
+	<a href="<?php echo esc_url( $url ); ?>" class="button"><?php echo esc_html_x( 'Download', 'Download to your computer', 'wp-ses' ); ?></a>
 </div>

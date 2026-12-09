@@ -429,7 +429,7 @@ abstract class Plugin_Base {
 
 		return sprintf(
 		/* translators: %1$s is a link to WP Offload SES's website, and %2$s is a link to WP Engine's website. */
-			__( '%1$s is developed and maintained by %2$s.', 'wp-offload-ses' ),
+			__( '%1$s is developed and maintained by %2$s.', 'wp-ses' ),
 			$product_link,
 			$wpe_link
 		);
@@ -451,12 +451,12 @@ abstract class Plugin_Base {
 					'utm_content'  => 'footer_navigation',
 				)
 			),
-			__( 'Documentation', 'wp-offload-ses' )
+			__( 'Documentation', 'wp-ses' )
 		);
 
 		$links[] = '<a href="' . static::get_plugin_page_url(
 			array( 'hash' => 'support' )
-		) . '">' . __( 'Support', 'wp-offload-ses' ) . '</a>';
+		) . '">' . __( 'Support', 'wp-ses' ) . '</a>';
 
 		$links[] = Utils::dbrains_link(
 			static::dbrains_url(
@@ -466,7 +466,7 @@ abstract class Plugin_Base {
 					'utm_content'  => 'footer_navigation',
 				)
 			),
-			__( 'Feedback', 'wp-offload-ses' )
+			__( 'Feedback', 'wp-ses' )
 		);
 
 		$links[] = Utils::dbrains_link(

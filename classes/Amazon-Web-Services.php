@@ -181,7 +181,8 @@ class Amazon_Web_Services {
 			throw new Exception(
 				wp_kses(
 					sprintf(
-						__( 'You must first <a href="%s">set your AWS access keys</a> to use this plugin.', 'wp-offload-ses' ),
+						/* translators: %s: URL of the plugin settings. */
+						__( 'You must first <a href="%s">set your AWS access keys</a> to use this plugin.', 'wp-ses' ),
 						esc_url( $this->wposes->get_plugin_page_url( array(), 'self' ) . '#settings' )
 					),
 					array( 'a' => array( 'href' => array() ) )

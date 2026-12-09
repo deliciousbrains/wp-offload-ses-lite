@@ -71,33 +71,33 @@ class SES_API {
 	 */
 	public static function get_regions(): array {
 		$regions = array(
-			'us-east-1'      => __( 'US East (N. Virginia)', 'wp-offload-ses' ),
-			'us-east-2'      => __( 'US East (Ohio)', 'wp-offload-ses' ),
-			'us-west-1'      => __( 'US West (N. California)', 'wp-offload-ses' ),
-			'us-west-2'      => __( 'US West (Oregon)', 'wp-offload-ses' ),
-			'ca-central-1'   => __( 'Canada (Central)', 'wp-offload-ses' ),
-			'ca-west-1'      => __( 'Canada West (Calgary)', 'wp-offload-ses' ),
-			'eu-west-1'      => __( 'Europe (Ireland)', 'wp-offload-ses' ),
-			'eu-west-2'      => __( 'Europe (London)', 'wp-offload-ses' ),
-			'eu-west-3'      => __( 'Europe (Paris)', 'wp-offload-ses' ),
-			'eu-central-1'   => __( 'Europe (Frankfurt)', 'wp-offload-ses' ),
-			'eu-central-2'   => __( 'Europe (Zurich)', 'wp-offload-ses' ),
-			'eu-north-1'     => __( 'Europe (Stockholm)', 'wp-offload-ses' ),
-			'eu-south-1'     => __( 'Europe (Milan)', 'wp-offload-ses' ),
-			'af-south-1'     => __( 'Africa (Cape Town)', 'wp-offload-ses' ),
-			'ap-south-1'     => __( 'Asia Pacific (Mumbai)', 'wp-offload-ses' ),
-			'ap-south-2'     => __( 'Asia Pacific (Hyderabad)', 'wp-offload-ses' ),
-			'ap-northeast-1' => __( 'Asia Pacific (Tokyo)', 'wp-offload-ses' ),
-			'ap-northeast-2' => __( 'Asia Pacific (Seoul)', 'wp-offload-ses' ),
-			'ap-northeast-3' => __( 'Asia Pacific (Osaka)', 'wp-offload-ses' ),
-			'ap-southeast-1' => __( 'Asia Pacific (Singapore)', 'wp-offload-ses' ),
-			'ap-southeast-2' => __( 'Asia Pacific (Sydney)', 'wp-offload-ses' ),
-			'ap-southeast-3' => __( 'Asia Pacific (Jakarta)', 'wp-offload-ses' ),
-			'ap-southeast-5' => __( 'Asia Pacific (Malaysia)', 'wp-offload-ses' ),
-			'il-central-1'   => __( 'Israel (Tel Aviv)', 'wp-offload-ses' ),
-			'me-central-1'   => __( 'Middle East (UAE)', 'wp-offload-ses' ),
-			'me-south-1'     => __( 'Middle East (Bahrain)', 'wp-offload-ses' ),
-			'sa-east-1'      => __( 'South America (São Paulo)', 'wp-offload-ses' )
+			'us-east-1'      => __( 'US East (N. Virginia)', 'wp-ses' ),
+			'us-east-2'      => __( 'US East (Ohio)', 'wp-ses' ),
+			'us-west-1'      => __( 'US West (N. California)', 'wp-ses' ),
+			'us-west-2'      => __( 'US West (Oregon)', 'wp-ses' ),
+			'ca-central-1'   => __( 'Canada (Central)', 'wp-ses' ),
+			'ca-west-1'      => __( 'Canada West (Calgary)', 'wp-ses' ),
+			'eu-west-1'      => __( 'Europe (Ireland)', 'wp-ses' ),
+			'eu-west-2'      => __( 'Europe (London)', 'wp-ses' ),
+			'eu-west-3'      => __( 'Europe (Paris)', 'wp-ses' ),
+			'eu-central-1'   => __( 'Europe (Frankfurt)', 'wp-ses' ),
+			'eu-central-2'   => __( 'Europe (Zurich)', 'wp-ses' ),
+			'eu-north-1'     => __( 'Europe (Stockholm)', 'wp-ses' ),
+			'eu-south-1'     => __( 'Europe (Milan)', 'wp-ses' ),
+			'af-south-1'     => __( 'Africa (Cape Town)', 'wp-ses' ),
+			'ap-south-1'     => __( 'Asia Pacific (Mumbai)', 'wp-ses' ),
+			'ap-south-2'     => __( 'Asia Pacific (Hyderabad)', 'wp-ses' ),
+			'ap-northeast-1' => __( 'Asia Pacific (Tokyo)', 'wp-ses' ),
+			'ap-northeast-2' => __( 'Asia Pacific (Seoul)', 'wp-ses' ),
+			'ap-northeast-3' => __( 'Asia Pacific (Osaka)', 'wp-ses' ),
+			'ap-southeast-1' => __( 'Asia Pacific (Singapore)', 'wp-ses' ),
+			'ap-southeast-2' => __( 'Asia Pacific (Sydney)', 'wp-ses' ),
+			'ap-southeast-3' => __( 'Asia Pacific (Jakarta)', 'wp-ses' ),
+			'ap-southeast-5' => __( 'Asia Pacific (Malaysia)', 'wp-ses' ),
+			'il-central-1'   => __( 'Israel (Tel Aviv)', 'wp-ses' ),
+			'me-central-1'   => __( 'Middle East (UAE)', 'wp-ses' ),
+			'me-south-1'     => __( 'Middle East (Bahrain)', 'wp-ses' ),
+			'sa-east-1'      => __( 'South America (São Paulo)', 'wp-ses' )
 		);
 
 		return apply_filters( 'wposes_ses_regions', $regions );
@@ -118,7 +118,7 @@ class SES_API {
 		try {
 			$account = $this->get_client()->getAccount();
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error attempting to retrieve your SES account details.', 'wposes' );
+			$message = __( 'There was an error attempting to retrieve your SES account details.', 'wp-ses' );
 
 			return new Error( Error::$api_get_account, $message, $e->getMessage() );
 		}
@@ -154,7 +154,7 @@ class SES_API {
 			! isset( $account['SendQuota']['MaxSendRate'] ) ||
 			! isset( $account['SendQuota']['SentLast24Hours'] )
 		) {
-			$message = __( 'There was an error attempting to retrieve your SES sending limits.', 'wposes' );
+			$message = __( 'There was an error attempting to retrieve your SES sending limits.', 'wp-ses' );
 
 			return new Error( Error::$api_get_quota, $message );
 		}
@@ -189,7 +189,7 @@ class SES_API {
 			$response   = $this->get_client()->listEmailIdentities( $args );
 			$identities = $response['EmailIdentities'];
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error attempting to receive your SES identities.', 'wp-offload-ses' );
+			$message = __( 'There was an error attempting to receive your SES identities.', 'wp-ses' );
 
 			return new Error( Error::$api_get_identities, $message, $e->getMessage() );
 		}
@@ -237,7 +237,7 @@ class SES_API {
 		try {
 			$this->get_client()->deleteEmailIdentity( $data );
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error deleting the provided identity.', 'wp-offload-ses' );
+			$message = __( 'There was an error deleting the provided identity.', 'wp-ses' );
 
 			return new Error( Error::$api_delete_identity, $message, $e->getMessage() );
 		}
@@ -257,7 +257,8 @@ class SES_API {
 			$response = $this->get_client()->getEmailIdentity( array( 'EmailIdentity' => $identity ) );
 		} catch ( Exception $e ) {
 			$message = sprintf(
-				__( 'There was an error retrieving the details of your "%s" SES identity.', 'wp-offload-ses' ),
+				/* translators: %s: the SES identity, an email address or domain. */
+				__( 'There was an error retrieving the details of your "%s" SES identity.', 'wp-ses' ),
 				$identity
 			);
 
@@ -283,7 +284,7 @@ class SES_API {
 		} catch ( SesV2Exception $e ) {
 			return new Error( Error::$api_verify_domain, $e->getAwsErrorMessage() );
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error attempting to validate the domain.', 'wp-offload-ses' );
+			$message = __( 'There was an error attempting to validate the domain.', 'wp-ses' );
 
 			return new Error( Error::$api_verify_domain, $message, $e->getMessage() );
 		}
@@ -306,7 +307,7 @@ class SES_API {
 		} catch ( SesV2Exception $e ) {
 			return new Error( Error::$api_verify_email, $e->getAwsErrorMessage() );
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error attempting to validate the email address.', 'wp-offload-ses' );
+			$message = __( 'There was an error attempting to validate the email address.', 'wp-ses' );
 
 			return new Error( Error::$api_verify_email, $message, $e->getMessage() );
 		}
@@ -344,7 +345,7 @@ class SES_API {
 		try {
 			$this->get_client()->sendEmail( $data );
 		} catch ( Exception $e ) {
-			$message = __( 'There was an error attempting to send your email.', 'wposes' );
+			$message = __( 'There was an error attempting to send your email.', 'wp-ses' );
 
 			return new Error( Error::$api_send, $message, $e->getMessage() );
 		}
